@@ -14,6 +14,7 @@
       --cream: #f7f4ed;
       --orange: #d77848;
       --ink: #242824;
+      --hero-image: url("gallery/76C08F2B-67DF-4E18-AB72-DF31C3538656.png");
     }
 
     * { box-sizing: border-box; }
@@ -28,11 +29,13 @@
     .wrap { width: min(1100px, 90%); margin: auto; }
 
     header {
-      background: var(--cream);
+      background:
+        linear-gradient(rgb(0 0 0 / 48%), rgb(0 0 0 / 48%)),
+        var(--hero-image) center / cover;
       position: sticky;
       top: 0;
       z-index: 2;
-      border-bottom: 1px solid #e5e0d6;
+      border-bottom: 1px solid rgb(255 255 255 / 20%);
     }
     .nav {
       min-height: 82px;
@@ -44,7 +47,7 @@
     .brand {
       display: flex;
       flex-direction: column;
-      color: var(--green);
+      color: white;
       text-decoration: none;
     }
     .brand-name {
@@ -70,7 +73,7 @@
     .menu-toggle span {
       width: 24px;
       height: 2px;
-      background: var(--green);
+      background: white;
     }
     .menu-toggle:focus-visible,
     .menu-panel a:focus-visible {
@@ -110,7 +113,7 @@
       color: white;
       background:
         linear-gradient(90deg, rgb(0 0 0 / 58%), rgb(0 0 0 / 12%) 50%, rgb(0 0 0 / 58%)),
-        url("gallery/76C08F2B-67DF-4E18-AB72-DF31C3538656.png")
+        var(--hero-image)
         center / cover;
     }
     .hero-content {
