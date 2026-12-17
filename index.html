@@ -158,31 +158,21 @@
     .hero-hours {
       bottom: 20px;
       left: 50%;
-      width: min(440px, 100%);
-      padding: 10px 14px;
+      width: max-content;
+      max-width: 100%;
       transform: translateX(-50%);
       text-align: center;
-      background: rgb(20 35 28 / 78%);
-      border: 1px solid rgb(255 255 255 / 28%);
-      border-radius: 8px;
-      backdrop-filter: blur(4px);
-    }
-    .hero-hours-title {
-      margin: 0 0 6px;
-      font-size: .7rem;
-      letter-spacing: .16em;
-      text-transform: uppercase;
     }
     .hero-hours-list {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 3px 14px;
+      grid-template-columns: 1fr;
+      gap: 2px;
       margin: 0;
       text-align: left;
     }
     .hero-hours-list div {
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       gap: 6px;
     }
     .hero-hours-list dt,
@@ -319,7 +309,6 @@
       .hero-title h1 { font-size: clamp(2.2rem, 9.5vw, 3.2rem); }
       .hero-description { right: 0; max-width: 31%; font-size: .78rem; }
       .hero-hours { bottom: 16px; }
-      .hero-hours-list { gap: 3px 10px; }
       .hero-hours-list dt,
       .hero-hours-list dd { font-size: .7rem; }
       .map-card { height: clamp(320px, 65svh, 420px); }
@@ -334,9 +323,8 @@
       .hero-title span { font-size: .62rem; letter-spacing: .12em; }
       .hero-description { max-width: 34%; font-size: .72rem; }
       .hero-hours { bottom: 14px; }
-      .hero-hours-list { gap: 3px 6px; }
       .hero-hours-list dt,
-      .hero-hours-list dd { font-size: .65rem; }
+      .hero-hours-list dd { font-size: .68rem; }
       .map-buttons { width: 100%; }
       .map-button { min-height: 44px; display: inline-flex; align-items: center; }
       section { padding: 40px 0; }
@@ -379,15 +367,9 @@
           A nossa cozinha representa a tradição madeirense.
         </p>
         <div class="hero-hours" lang="pt">
-          <p class="hero-hours-title">Horários</p>
           <dl class="hero-hours-list">
+            <div><dt>Segunda–Sábado</dt><dd>09:00–22:00</dd></div>
             <div><dt>Domingo</dt><dd>Fechado</dd></div>
-            <div><dt>Segunda</dt><dd>9:00 - 22:00</dd></div>
-            <div><dt>Terça</dt><dd>9:00 - 22:00</dd></div>
-            <div><dt>Quarta</dt><dd>9:00 - 22:00</dd></div>
-            <div><dt>Quinta</dt><dd>9:00 - 22:00</dd></div>
-            <div><dt>Sexta</dt><dd>9:00 - 22:00</dd></div>
-            <div><dt>Sábado</dt><dd>9:00 - 22:00</dd></div>
           </dl>
         </div>
       </div>
