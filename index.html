@@ -233,37 +233,29 @@
       height: 100%;
       border: 0;
     }
-    .map-overlay {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      padding: 72px 24px 24px;
-      color: white;
-      background: linear-gradient(transparent, rgb(0 0 0 / 78%));
-    }
     .map-address {
       margin: 0 0 14px;
       font-size: 1.05rem;
       font-weight: 700;
       line-height: 1.4;
-      text-shadow: 0 1px 5px rgb(0 0 0 / 70%);
+      color: var(--green);
     }
     .map-buttons {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      justify-items: start;
       gap: 10px;
+      margin-bottom: 18px;
     }
     .map-button {
       display: inline-block;
       padding: 10px 15px;
-      color: var(--green);
-      background: white;
+      color: white;
+      background: var(--green);
       border-radius: 5px;
       font-weight: 700;
       text-decoration: none;
     }
-    .map-button:hover { background: var(--cream); }
+    .map-button:hover { background: #173a2d; }
     .map-button:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
     footer { padding: 25px 0; background: var(--green); color: white; }
 
@@ -276,7 +268,6 @@
       .hero-description { right: 0; max-width: 31%; font-size: .78rem; }
       .hero-hours { bottom: 16px; }
       .map-card { height: 420px; }
-      .map-overlay { padding: 68px 16px 18px; }
       .map-address { font-size: .95rem; }
       .cards { grid-template-columns: 1fr; }
       section { padding: 48px 0; }
@@ -359,13 +350,17 @@
     <section id="localizacao" class="wrap" lang="pt">
       <div class="intro">
         <h2>Localização</h2>
-        <p>Endereço em breve.</p>
-      </div>
-    </section>
-
-    <section id="visitenos" class="visit" lang="pt">
-      <div class="wrap">
-        <h2>Visite-nos</h2>
+        <p class="map-address">
+          Rua das Murcas, Nº 81, Funchal, Madeira 9000-058, Portugal
+        </p>
+        <div class="map-buttons">
+          <a class="map-button"
+             href="https://maps.app.goo.gl/xjzQckyzhhxWmXJM6?g_st=ic"
+             target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="map-button"
+             href="https://maps.apple.com/?q=Rua%20das%20Murcas%2C%20N%C2%BA%2081%2C%20Funchal%2C%20Madeira%209000-058%20Portugal"
+             target="_blank" rel="noopener noreferrer">Apple Maps</a>
+        </div>
         <div class="map-card">
           <iframe
             src="https://www.google.com/maps?q=Rua+das+Murcas,+N%C2%BA+81,+Funchal,+Madeira+9000-058+Portugal&amp;output=embed"
@@ -373,20 +368,14 @@
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade">
           </iframe>
-          <div class="map-overlay">
-            <p class="map-address">
-              Rua das Murcas, Nº 81, Funchal, Madeira 9000-058, Portugal
-            </p>
-            <div class="map-buttons">
-              <a class="map-button"
-                 href="https://maps.app.goo.gl/xjzQckyzhhxWmXJM6?g_st=ic"
-                 target="_blank" rel="noopener noreferrer">Google Maps</a>
-              <a class="map-button"
-                 href="https://maps.apple.com/?q=Rua%20das%20Murcas%2C%20N%C2%BA%2081%2C%20Funchal%2C%20Madeira%209000-058%20Portugal"
-                 target="_blank" rel="noopener noreferrer">Apple Maps</a>
-            </div>
-          </div>
         </div>
+      </div>
+    </section>
+
+    <section id="visitenos" class="visit" lang="pt">
+      <div class="wrap">
+        <h2>Visite-nos</h2>
+        <p>Mais informações em breve.</p>
         <a class="button"
            href="https://www.tripadvisor.pt/Restaurant_Review-g189167-d3700155-Reviews-Restaurante_Murcas-Funchal_Madeira_Madeira_Islands.html"
            target="_blank" rel="noopener noreferrer">
