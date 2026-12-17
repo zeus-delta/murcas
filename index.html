@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Restaurante Murças | Funchal, Madeira</title>
   <meta name="description" content="Discover Restaurante Murças in Funchal, Madeira.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --green: #214b3b;
@@ -32,16 +35,73 @@
       border-bottom: 1px solid #e5e0d6;
     }
     .nav {
-      min-height: 72px;
+      min-height: 82px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      position: relative;
     }
-    .brand { color: var(--green); font-weight: 700; font-size: 1.2rem; }
-    nav { display: flex; gap: 22px; }
-    nav a { text-decoration: none; }
-    nav a:hover { color: var(--orange); }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      color: var(--green);
+      text-decoration: none;
+    }
+    .brand-name {
+      font: 700 2.5rem/.85 "Cormorant Garamond", Georgia, serif;
+    }
+    .brand-subtitle {
+      margin-top: 7px;
+      font-size: .68rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .menu-toggle {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 6px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .menu-toggle span {
+      width: 24px;
+      height: 2px;
+      background: var(--green);
+    }
+    .menu-toggle:focus-visible,
+    .menu-panel a:focus-visible {
+      outline: 2px solid var(--orange);
+      outline-offset: 3px;
+    }
+    .menu-panel {
+      position: absolute;
+      top: calc(100% - 4px);
+      right: 0;
+      min-width: 190px;
+      display: grid;
+      gap: 4px;
+      padding: 10px;
+      background: white;
+      border: 1px solid #e5e0d6;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+    }
+    .menu-panel[hidden] {
+      display: none;
+    }
+    .menu-panel a {
+      padding: 10px 12px;
+      color: var(--green);
+      text-decoration: none;
+      border-radius: 5px;
+    }
+    .menu-panel a:hover {
+      background: var(--cream);
+    }
 
     .hero {
       min-height: 480px;
@@ -89,8 +149,6 @@
     footer { padding: 25px 0; background: var(--green); color: white; }
 
     @media (max-width: 700px) {
-      .nav { align-items: flex-start; flex-direction: column; padding: 16px 0; }
-      nav { flex-wrap: wrap; gap: 12px 18px; }
       .hero { min-height: 400px; }
       .cards { grid-template-columns: 1fr; }
       section { padding: 48px 0; }
@@ -100,9 +158,20 @@
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="#">Restaurante Murças</a>
-      <nav aria-label="Main navigation">
-        <a href="#about">About</a>
+      <a class="brand" href="#" aria-label="Murça, Madeira Cuisine">
+        <span class="brand-name">Murça</span>
+        <span class="brand-subtitle">Madeira Cuisine</span>
+      </a>
+      <button class="menu-toggle"
+              type="button"
+              aria-label="Open menu"
+              aria-expanded="false"
+              aria-controls="site-menu">
+        <span></span>
+        <span></span>
+      </button>
+      <nav id="site-menu" class="menu-panel" aria-label="Main navigation" hidden>
+        <a href="#about">Our Story</a>
         <a href="#menu">Menu</a>
         <a href="#visit">Visit</a>
       </nav>
@@ -180,5 +249,30 @@
   <footer>
     <div class="wrap">© Restaurante Murças · Funchal, Madeira</div>
   </footer>
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const menu = document.querySelector("#site-menu");
+
+    function closeMenu() {
+      menu.hidden = true;
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open menu");
+    }
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menu.hidden = isOpen;
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+    });
+
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeMenu();
+    });
+  </script>
 </body>
 </html>
