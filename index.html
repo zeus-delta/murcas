@@ -29,15 +29,11 @@
     .wrap { width: min(1100px, 90%); margin: auto; }
 
     header {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
+      position: relative;
       z-index: 2;
-      background: transparent;
     }
     .nav {
-      min-height: 82px;
+      min-height: 92px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -106,17 +102,19 @@
     }
 
     .hero {
-      min-height: 480px;
-      display: grid;
-      align-items: stretch;
+      min-height: min(760px, 100vh);
+      display: flex;
+      flex-direction: column;
       color: white;
       background:
-        linear-gradient(90deg, rgb(0 0 0 / 58%), rgb(0 0 0 / 12%) 50%, rgb(0 0 0 / 58%)),
+        linear-gradient(rgb(0 0 0 / 24%), rgb(0 0 0 / 24%)),
         var(--hero-image)
         center / cover;
     }
+    section.hero { padding: 0; }
     .hero-content {
       position: relative;
+      flex: 1;
       min-height: 480px;
       padding: 0;
     }
@@ -205,7 +203,7 @@
     footer { padding: 25px 0; background: var(--green); color: white; }
 
     @media (max-width: 700px) {
-      .hero,
+      .hero { min-height: 100svh; }
       .hero-content { min-height: 420px; }
       .hero-title { left: 0; max-width: 36%; }
       .hero-title span { font-size: .68rem; }
@@ -218,30 +216,29 @@
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#" aria-label="Murça, Madeira Cuisine">
-        <span class="brand-name">Murça</span>
-        <span class="brand-subtitle">Madeira Cuisine</span>
-      </a>
-      <button class="menu-toggle"
-              type="button"
-              aria-label="Open menu"
-              aria-expanded="false"
-              aria-controls="site-menu">
-        <span></span>
-        <span></span>
-      </button>
-      <nav id="site-menu" class="menu-panel" aria-label="Main navigation" hidden>
-        <a href="#about">Our Story</a>
-        <a href="#menu">Menu</a>
-        <a href="#visit">Visit</a>
-      </nav>
-    </div>
-  </header>
-
   <main>
     <section class="hero">
+      <header>
+        <div class="wrap nav">
+          <a class="brand" href="#" aria-label="Murça, Madeira Cuisine">
+            <span class="brand-name">Murça</span>
+            <span class="brand-subtitle">Madeira Cuisine</span>
+          </a>
+          <button class="menu-toggle"
+                  type="button"
+                  aria-label="Open menu"
+                  aria-expanded="false"
+                  aria-controls="site-menu">
+            <span></span>
+            <span></span>
+          </button>
+          <nav id="site-menu" class="menu-panel" aria-label="Main navigation" hidden>
+            <a href="#about">Our Story</a>
+            <a href="#menu">Menu</a>
+            <a href="#visit">Visit</a>
+          </nav>
+        </div>
+      </header>
       <div class="wrap hero-content">
         <div class="hero-title">
           <span>Restaurante</span>
