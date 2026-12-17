@@ -217,6 +217,54 @@
     }
     .card h3 { margin-top: 0; color: var(--green); }
     .visit { background: #e9eee8; }
+    .map-card {
+      position: relative;
+      height: 390px;
+      overflow: hidden;
+      border: 1px solid #d5ddd5;
+      border-radius: 12px;
+      background: #dfe5df;
+      box-shadow: 0 4px 18px rgb(0 0 0 / 8%);
+    }
+    .map-card iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .map-overlay {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 72px 24px 24px;
+      color: white;
+      background: linear-gradient(transparent, rgb(0 0 0 / 78%));
+    }
+    .map-address {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.4;
+      text-shadow: 0 1px 5px rgb(0 0 0 / 70%);
+    }
+    .map-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .map-button {
+      display: inline-block;
+      padding: 10px 15px;
+      color: var(--green);
+      background: white;
+      border-radius: 5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .map-button:hover { background: var(--cream); }
+    .map-button:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
     footer { padding: 25px 0; background: var(--green); color: white; }
 
     @media (max-width: 700px) {
@@ -227,6 +275,9 @@
       .hero-title h1 { font-size: clamp(2.4rem, 10vw, 3.2rem); }
       .hero-description { right: 0; max-width: 31%; font-size: .78rem; }
       .hero-hours { bottom: 16px; }
+      .map-card { height: 420px; }
+      .map-overlay { padding: 68px 16px 18px; }
+      .map-address { font-size: .95rem; }
       .cards { grid-template-columns: 1fr; }
       section { padding: 48px 0; }
     }
@@ -315,7 +366,27 @@
     <section id="visitenos" class="visit" lang="pt">
       <div class="wrap">
         <h2>Visite-nos</h2>
-        <p>Mais informações em breve.</p>
+        <div class="map-card">
+          <iframe
+            src="https://www.google.com/maps?q=Rua+das+Murcas,+N%C2%BA+81,+Funchal,+Madeira+9000-058+Portugal&amp;output=embed"
+            title="Mapa da localização do Restaurante Murça"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <div class="map-overlay">
+            <p class="map-address">
+              Rua das Murcas, Nº 81, Funchal, Madeira 9000-058, Portugal
+            </p>
+            <div class="map-buttons">
+              <a class="map-button"
+                 href="https://maps.app.goo.gl/xjzQckyzhhxWmXJM6?g_st=ic"
+                 target="_blank" rel="noopener noreferrer">Google Maps</a>
+              <a class="map-button"
+                 href="https://maps.apple.com/?q=Rua%20das%20Murcas%2C%20N%C2%BA%2081%2C%20Funchal%2C%20Madeira%209000-058%20Portugal"
+                 target="_blank" rel="noopener noreferrer">Apple Maps</a>
+            </div>
+          </div>
+        </div>
         <a class="button"
            href="https://www.tripadvisor.pt/Restaurant_Review-g189167-d3700155-Reviews-Restaurante_Murcas-Funchal_Madeira_Madeira_Islands.html"
            target="_blank" rel="noopener noreferrer">
