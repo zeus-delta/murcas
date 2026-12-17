@@ -106,17 +106,71 @@
     .hero {
       min-height: 480px;
       display: grid;
-      align-items: end;
+      align-items: stretch;
       color: white;
       background:
-        linear-gradient(90deg, rgb(0 0 0 / 65%), rgb(0 0 0 / 10%)),
+        linear-gradient(90deg, rgb(0 0 0 / 58%), rgb(0 0 0 / 12%) 50%, rgb(0 0 0 / 58%)),
         url("gallery/76C08F2B-67DF-4E18-AB72-DF31C3538656.png")
         center / cover;
     }
-    .hero-content { padding: 70px 0; max-width: 650px; }
+    .hero-content {
+      position: relative;
+      min-height: 480px;
+      padding: 0;
+    }
+    .hero-title,
+    .hero-description,
+    .hero-hours {
+      position: absolute;
+      color: white;
+      text-shadow: 0 2px 8px rgb(0 0 0 / 80%);
+    }
+    .hero-title {
+      top: 50%;
+      left: 1%;
+      max-width: 30%;
+      margin: 0;
+      transform: translateY(-50%);
+    }
+    .hero-title span {
+      display: block;
+      font-size: .82rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .hero-title h1 {
+      margin: 0;
+      font: 700 clamp(2.8rem, 5vw, 4.5rem)/.95 "Cormorant Garamond", Georgia, serif;
+    }
+    .hero-description {
+      top: 50%;
+      right: 1%;
+      max-width: 23%;
+      margin: 0;
+      transform: translateY(-50%);
+      text-align: right;
+      font-size: clamp(.85rem, 1.3vw, 1.05rem);
+      line-height: 1.45;
+    }
+    .hero-hours {
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      white-space: nowrap;
+    }
+    .hero-hours span {
+      display: block;
+      font-size: .7rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .hero-hours p {
+      margin: 0;
+      font-size: .95rem;
+      font-weight: 700;
+    }
     .eyebrow { color: #f4c49e; text-transform: uppercase; letter-spacing: .12em; }
-    h1 { font: 700 clamp(2.5rem, 7vw, 5rem)/1.05 Georgia, serif; margin: 10px 0; }
-    .hero p { font-size: 1.15rem; }
     .button {
       display: inline-block;
       margin-top: 12px;
@@ -149,7 +203,13 @@
     footer { padding: 25px 0; background: var(--green); color: white; }
 
     @media (max-width: 700px) {
-      .hero { min-height: 400px; }
+      .hero,
+      .hero-content { min-height: 420px; }
+      .hero-title { left: 0; max-width: 36%; }
+      .hero-title span { font-size: .68rem; }
+      .hero-title h1 { font-size: clamp(2.4rem, 10vw, 3.2rem); }
+      .hero-description { right: 0; max-width: 31%; font-size: .78rem; }
+      .hero-hours { bottom: 16px; }
       .cards { grid-template-columns: 1fr; }
       section { padding: 48px 0; }
     }
@@ -181,10 +241,17 @@
   <main>
     <section class="hero">
       <div class="wrap hero-content">
-        <p class="eyebrow">Funchal · Madeira</p>
-        <h1>A place to enjoy good food</h1>
-        <p>Add a short introduction to the restaurant here.</p>
-        <a class="button" href="#visit">Plan your visit</a>
+        <div class="hero-title">
+          <span>Restaurante</span>
+          <h1>Murça</h1>
+        </div>
+        <p class="hero-description" lang="pt">
+          A nossa cozinha representa a tradição madeirense.
+        </p>
+        <div class="hero-hours" lang="pt">
+          <span>Horário</span>
+          <p>A anunciar</p>
+        </div>
       </div>
     </section>
 
