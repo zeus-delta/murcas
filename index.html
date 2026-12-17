@@ -170,6 +170,23 @@
       font-size: .95rem;
       font-weight: 700;
     }
+    .menu-section {
+      background: #ede8dc;
+    }
+    .menu-title {
+      max-width: 4ch;
+      margin: 0;
+      color: var(--green);
+      font: 700 clamp(3.2rem, 7vw, 5.2rem)/.82 "Cormorant Garamond", Georgia, serif;
+    }
+    .menu-title span {
+      display: block;
+    }
+    .menu-placeholder {
+      max-width: 36ch;
+      margin: 22px 0 0;
+      color: #5f665f;
+    }
     .eyebrow { color: #f4c49e; text-transform: uppercase; letter-spacing: .12em; }
     .button {
       display: inline-block;
@@ -254,6 +271,16 @@
       </div>
     </section>
 
+    <section id="menu" class="menu-section">
+      <div class="wrap">
+        <h2 class="menu-title">
+          <span>Our</span>
+          <span>Menu</span>
+        </h2>
+        <p class="menu-placeholder">Menu photos and details coming soon.</p>
+      </div>
+    </section>
+
     <section id="about" class="wrap">
       <div class="intro">
         <p class="eyebrow">Welcome</p>
@@ -262,26 +289,6 @@
           Write your own description here: what kind of food you serve,
           what the atmosphere is like, and what makes the restaurant special.
         </p>
-      </div>
-    </section>
-
-    <section id="menu" class="wrap">
-      <p class="eyebrow">A taste of the menu</p>
-      <h2>Guest favourites</h2>
-      <p>These are sample items—replace them with the real menu.</p>
-      <div class="cards">
-        <article class="card">
-          <h3>Dish name</h3>
-          <p>Add a short description of this dish.</p>
-        </article>
-        <article class="card">
-          <h3>Dish name</h3>
-          <p>Add a short description of this dish.</p>
-        </article>
-        <article class="card">
-          <h3>Dessert name</h3>
-          <p>Add a short description of this dessert.</p>
-        </article>
       </div>
     </section>
 
