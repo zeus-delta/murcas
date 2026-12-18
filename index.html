@@ -195,6 +195,19 @@
     <div class="wrap" data-pt="© Restaurante Murças · Funchal, Madeira" data-en="© Murças Restaurant · Funchal, Madeira">© Restaurante Murças · Funchal, Madeira</div>
   </footer>
   <script>
+    const navigationEntry = performance.getEntriesByType("navigation")[0];
+    if (navigationEntry?.type === "reload") {
+      history.scrollRestoration = "manual";
+      window.addEventListener("pageshow", () => {
+        const scrollBehavior = document.documentElement.style.scrollBehavior;
+        document.documentElement.style.scrollBehavior = "auto";
+        window.scrollTo(0, 0);
+        requestAnimationFrame(() => {
+          document.documentElement.style.scrollBehavior = scrollBehavior;
+        });
+      }, { once: true });
+    }
+
     const menuButton = document.querySelector(".menu-toggle");
     const menu = document.querySelector("#site-menu");
     const languageButton = document.querySelector(".language-toggle");
