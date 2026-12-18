@@ -10,10 +10,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --green: #214b3b;
-      --cream: #f7f4ed;
-      --orange: #d77848;
-      --ink: #242824;
+      --green: #075b43;
+      --green-deep: #064331;
+      --green-raised: #0d694f;
+      --cream: #f3ecd9;
+      --cream-muted: #d7cfba;
+      --accent: #f3ecd9;
+      --ink: #f8f5eb;
       --hero-image: url("gallery/76C08F2B-67DF-4E18-AB72-DF31C3538656.png");
     }
 
@@ -22,7 +25,7 @@
     body {
       margin: 0;
       color: var(--ink);
-      background: var(--cream);
+      background: var(--green);
       font: 16px/1.6 Arial, sans-serif;
     }
     a { color: inherit; }
@@ -42,7 +45,7 @@
     .brand {
       display: flex;
       flex-direction: column;
-      color: white;
+      color: var(--cream);
       text-decoration: none;
     }
     .brand-name {
@@ -68,11 +71,11 @@
     .menu-toggle span {
       width: 24px;
       height: 2px;
-      background: white;
+      background: var(--cream);
     }
     .menu-toggle:focus-visible,
     .menu-panel a:focus-visible {
-      outline: 2px solid var(--orange);
+      outline: 2px solid var(--accent);
       outline-offset: 3px;
     }
     .menu-panel {
@@ -86,8 +89,8 @@
       display: grid;
       gap: 4px;
       padding: 10px;
-      background: white;
-      border: 1px solid #e5e0d6;
+      background: var(--cream);
+      border: 1px solid var(--cream-muted);
       border-radius: 8px;
       box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
     }
@@ -96,19 +99,19 @@
     }
     .menu-panel a {
       padding: 10px 12px;
-      color: var(--green);
+      color: var(--green-deep);
       text-decoration: none;
       border-radius: 5px;
     }
     .menu-panel a:hover {
-      background: var(--cream);
+      background: var(--cream-muted);
     }
 
     .hero {
       min-height: min(760px, 100vh);
       display: flex;
       flex-direction: column;
-      color: white;
+      color: var(--cream);
       background:
         linear-gradient(rgb(0 0 0 / 24%), rgb(0 0 0 / 24%)),
         var(--hero-image)
@@ -125,7 +128,7 @@
     .hero-description,
     .hero-hours {
       position: absolute;
-      color: white;
+      color: var(--cream);
       text-shadow: 0 2px 8px rgb(0 0 0 / 80%);
     }
     .hero-title {
@@ -193,10 +196,10 @@
     .hours-table th,
     .hours-table td {
       padding: 9px 12px;
-      border-bottom: 1px solid #e2ddd3;
+      border-bottom: 1px solid rgb(243 236 217 / 24%);
     }
     .hours-table th {
-      color: var(--green);
+      color: var(--cream);
       font-weight: 600;
       text-align: left;
     }
@@ -204,12 +207,12 @@
       text-align: right;
     }
     .menu-section {
-      background: #ede8dc;
+      background: var(--green-raised);
     }
     .menu-title {
       max-width: 4ch;
       margin: 0;
-      color: var(--green);
+      color: var(--cream);
       font: 700 clamp(3.2rem, 7vw, 5.2rem)/.82 "Cormorant Garamond", Georgia, serif;
     }
     .menu-title span {
@@ -218,23 +221,23 @@
     .menu-placeholder {
       max-width: 36ch;
       margin: 22px 0 0;
-      color: #5f665f;
+      color: var(--cream-muted);
     }
-    .eyebrow { color: #f4c49e; text-transform: uppercase; letter-spacing: .12em; }
+    .eyebrow { color: var(--cream-muted); text-transform: uppercase; letter-spacing: .12em; }
     .button {
       display: inline-block;
       margin-top: 12px;
       padding: 12px 20px;
-      background: var(--orange);
-      color: white;
+      background: var(--cream);
+      color: var(--green-deep);
       border-radius: 5px;
       text-decoration: none;
       font-weight: 700;
     }
-    .button:hover { background: #b95e34; }
+    .button:hover { background: var(--cream-muted); }
 
     section { padding: 70px 0; }
-    h2 { color: var(--green); font: 700 clamp(1.75rem, 4vw, 2.2rem) Georgia, serif; margin: 0 0 14px; }
+    h2 { color: var(--cream); font: 700 clamp(1.75rem, 4vw, 2.2rem) Georgia, serif; margin: 0 0 14px; }
     .intro { max-width: 700px; }
     .cards {
       display: grid;
@@ -243,19 +246,20 @@
       margin-top: 28px;
     }
     .card {
-      background: white;
+      background: var(--green-raised);
       padding: 24px;
       border-radius: 8px;
-      box-shadow: 0 4px 18px rgb(0 0 0 / 5%);
+      border: 1px solid rgb(243 236 217 / 18%);
+      box-shadow: 0 4px 18px rgb(0 0 0 / 12%);
     }
-    .card h3 { margin-top: 0; color: var(--green); }
+    .card h3 { margin-top: 0; color: var(--cream); }
     .map-card {
       position: relative;
       height: 390px;
       overflow: hidden;
-      border: 1px solid #d5ddd5;
+      border: 1px solid rgb(243 236 217 / 28%);
       border-radius: 12px;
-      background: #dfe5df;
+      background: var(--green-deep);
       box-shadow: 0 4px 18px rgb(0 0 0 / 8%);
     }
     .map-card iframe {
@@ -279,7 +283,7 @@
       font-size: 1.05rem;
       font-weight: 700;
       line-height: 1.4;
-      color: var(--green);
+      color: var(--cream);
     }
     .map-buttons {
       display: grid;
@@ -290,15 +294,15 @@
     .map-button {
       display: inline-block;
       padding: 10px 15px;
-      color: white;
-      background: var(--green);
+      color: var(--green-deep);
+      background: var(--cream);
       border-radius: 5px;
       font-weight: 700;
       text-decoration: none;
     }
-    .map-button:hover { background: #173a2d; }
-    .map-button:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
-    footer { padding: 25px 0; background: var(--green); color: white; }
+    .map-button:hover { background: var(--cream-muted); }
+    .map-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    footer { padding: 25px 0; background: var(--green-deep); color: var(--cream); }
 
     @media (max-width: 700px) {
       .hero { min-height: 100svh; }
