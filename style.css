@@ -445,3 +445,138 @@
       .nav { min-height: 72px; }
       .hero-content { min-height: min(368px, calc(92svh - 72px)); }
     }
+    
+    
+/* REVIEWS SECTION */
+
+.reviews-section {
+  background: var(--green);
+}
+
+.reviews-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 38px;
+}
+
+.reviews-heading h2 {
+  margin-bottom: 10px;
+  font: 700 clamp(2.8rem, 6vw, 4rem)/1
+    "Cormorant Garamond", Georgia, serif;
+}
+
+.reviews-intro {
+  color: var(--cream-muted);
+  margin: 0;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  padding: 25px;
+  background: var(--green-raised);
+  border: 1px solid rgb(243 236 217 / 20%);
+  border-radius: 8px;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 12%);
+}
+
+.review-stars {
+  color: #e6c77a;
+  font-size: 1.3rem;
+  letter-spacing: 3px;
+  margin-bottom: 14px;
+}
+
+.review-text {
+  color: var(--cream);
+  font-size: .95rem;
+  line-height: 1.65;
+  flex: 1;
+  margin: 0 0 22px;
+}
+
+.review-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid rgb(243 236 217 / 20%);
+}
+
+.review-author {
+  color: var(--cream);
+  font-weight: 700;
+  font-size: .9rem;
+}
+
+.review-footer a {
+  color: var(--cream-muted);
+  font-size: .8rem;
+  text-decoration: none;
+}
+
+.review-footer a:hover {
+  color: var(--cream);
+  text-decoration: underline;
+}
+
+.google-label {
+  margin-top: 12px;
+  color: var(--cream-muted);
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.reviews-bottom {
+  display: flex;
+  justify-content: center;
+  margin-top: 38px;
+}
+
+.reviews-bottom .button {
+  margin-top: 0;
+  text-align: center;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .reviews-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .review-card {
+    min-height: 190px;
+    padding: 22px;
+  }
+
+  .reviews-heading {
+    margin-bottom: 28px;
+  }
+
+  .reviews-bottom .button {
+    width: 100%;
+    text-align: center;
+  }
+}
+
