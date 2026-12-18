@@ -580,3 +580,23 @@
   }
 }
 
+/* REVIEWS BUTTON */
+
+.reviews-button {
+  display: inline-block;
+  background: #ffffff;
+  color: #000000 !important;
+  padding: 10px 24px;
+  border-radius: 5px;
+  text-decoration: none !important;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  transition: background 0.3s ease;
+}
+
+.reviews-button:hover {
+  background: #e8e8e8;
+  color: #000000 !important;
+}
+
