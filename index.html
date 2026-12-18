@@ -258,6 +258,56 @@
       border: 1px solid rgb(243 236 217 / 22%);
       border-radius: 8px;
     }
+    .gallery-photo {
+      display: block;
+      width: 100%;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      cursor: zoom-in;
+    }
+    .gallery-photo:focus-visible,
+    .gallery-lightbox-close:focus-visible {
+      outline: 3px solid var(--cream);
+      outline-offset: 3px;
+    }
+    .gallery-photo img { transition: transform .2s ease; }
+    .gallery-photo:hover img { transform: scale(1.035); }
+    .gallery-lightbox {
+      position: relative;
+      width: min(94vw, 1100px);
+      max-width: none;
+      max-height: 92vh;
+      padding: 48px 16px 16px;
+      overflow: visible;
+      border: 1px solid rgb(243 236 217 / 35%);
+      border-radius: 12px;
+      background: var(--green-deep);
+    }
+    .gallery-lightbox::backdrop { background: rgb(0 0 0 / 84%); }
+    .gallery-lightbox-image {
+      display: block;
+      max-width: 100%;
+      max-height: calc(92vh - 80px);
+      margin: auto;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+    .gallery-lightbox-close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 50%;
+      color: var(--green-deep);
+      background: var(--cream);
+      cursor: pointer;
+      font-size: 1.5rem;
+    }
     .eyebrow { color: var(--cream-muted); text-transform: uppercase; letter-spacing: .12em; }
     .button {
       display: inline-block;
@@ -483,24 +533,29 @@
       <div class="gallery-content">
         <h2 data-pt="Galeria" data-en="Gallery">Galeria</h2>
         <div class="gallery-grid">
-          <img src="gallery/IMG_1337.jpeg" alt="Fotografia 1 da galeria do Restaurante Murças" data-pt-alt="Fotografia 1 da galeria do Restaurante Murças" data-en-alt="Gallery photo 1 of Restaurante Murças" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1338.jpeg" alt="Fotografia 2 da galeria do Restaurante Murças" data-pt-alt="Fotografia 2 da galeria do Restaurante Murças" data-en-alt="Gallery photo 2 of Restaurante Murças" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1339.jpeg" alt="Fotografia 3 da galeria do Restaurante Murças" data-pt-alt="Fotografia 3 da galeria do Restaurante Murças" data-en-alt="Gallery photo 3 of Restaurante Murças" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1340.jpeg" alt="Fotografia 4 da galeria do Restaurante Murças" data-pt-alt="Fotografia 4 da galeria do Restaurante Murças" data-en-alt="Gallery photo 4 of Restaurante Murças" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1341.jpeg" alt="Fotografia 5 da galeria do Restaurante Murças" data-pt-alt="Fotografia 5 da galeria do Restaurante Murças" data-en-alt="Gallery photo 5 of Restaurante Murças" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1342.jpeg" alt="Fotografia 6 da galeria do Restaurante Murças" data-pt-alt="Fotografia 6 da galeria do Restaurante Murças" data-en-alt="Gallery photo 6 of Restaurante Murças" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1343.jpeg" alt="Fotografia 7 da galeria do Restaurante Murças" data-pt-alt="Fotografia 7 da galeria do Restaurante Murças" data-en-alt="Gallery photo 7 of Restaurante Murças" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1344.jpeg" alt="Fotografia 8 da galeria do Restaurante Murças" data-pt-alt="Fotografia 8 da galeria do Restaurante Murças" data-en-alt="Gallery photo 8 of Restaurante Murças" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1345.jpeg" alt="Fotografia 9 da galeria do Restaurante Murças" data-pt-alt="Fotografia 9 da galeria do Restaurante Murças" data-en-alt="Gallery photo 9 of Restaurante Murças" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1346.jpeg" alt="Fotografia 10 da galeria do Restaurante Murças" data-pt-alt="Fotografia 10 da galeria do Restaurante Murças" data-en-alt="Gallery photo 10 of Restaurante Murças" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1347.jpeg" alt="Fotografia 11 da galeria do Restaurante Murças" data-pt-alt="Fotografia 11 da galeria do Restaurante Murças" data-en-alt="Gallery photo 11 of Restaurante Murças" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1348.jpeg" alt="Fotografia 12 da galeria do Restaurante Murças" data-pt-alt="Fotografia 12 da galeria do Restaurante Murças" data-en-alt="Gallery photo 12 of Restaurante Murças" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1349.jpeg" alt="Fotografia 13 da galeria do Restaurante Murças" data-pt-alt="Fotografia 13 da galeria do Restaurante Murças" data-en-alt="Gallery photo 13 of Restaurante Murças" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1350.jpeg" alt="Fotografia 14 da galeria do Restaurante Murças" data-pt-alt="Fotografia 14 da galeria do Restaurante Murças" data-en-alt="Gallery photo 14 of Restaurante Murças" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1351.jpeg" alt="Fotografia 15 da galeria do Restaurante Murças" data-pt-alt="Fotografia 15 da galeria do Restaurante Murças" data-en-alt="Gallery photo 15 of Restaurante Murças" loading="lazy" decoding="async">
+          <button class="gallery-photo" type="button" aria-label="Abrir fotografia 1" data-pt-label="Abrir fotografia 1" data-en-label="Open photo 1"><img src="gallery/IMG_1337.jpeg" alt="Fotografia 1 da galeria do Restaurante Murças" data-pt-alt="Fotografia 1 da galeria do Restaurante Murças" data-en-alt="Gallery photo 1 of Restaurante Murças" loading="lazy" decoding="async"></button>
+          <button class="gallery-photo" type="button" aria-label="Abrir fotografia 2" data-pt-label="Abrir fotografia 2" data-en-label="Open photo 2"><img src="gallery/IMG_1338.jpeg" alt="Fotografia 2 da galeria do Restaurante Murças" data-pt-alt="Fotografia 2 da galeria do Restaurante Murças" data-en-alt="Gallery photo 2 of Restaurante Murças" loading="lazy" decoding="async"></button>
+          <button class="gallery-photo" type="button" aria-label="Abrir fotografia 3" data-pt-label="Abrir fotografia 3" data-en-label="Open photo 3"><img src="gallery/IMG_1339.jpeg" alt="Fotografia 3 da galeria do Restaurante Murças" data-pt-alt="Fotografia 3 da galeria do Restaurante Murças" data-en-alt="Gallery photo 3 of Restaurante Murças" loading="lazy" decoding="async"></button>
+          <button class="gallery-photo" type="button" aria-label="Abrir fotografia 4" data-pt-label="Abrir fotografia 4" data-en-label="Open photo 4"><img src="gallery/IMG_1340.jpeg" alt="Fotografia 4 da galeria do Restaurante Murças" data-pt-alt="Fotografia 4 da galeria do Restaurante Murças" data-en-alt="Gallery photo 4 of Restaurante Murças" loading="lazy" decoding="async"></button>
+          <button class="gallery-photo" type="button" aria-label="Abrir fotografia 5" data-pt-label="Abrir fotografia 5" data-en-label="Open photo 5"><img src="gallery/IMG_1341.jpeg" alt="Fotografia 5 da galeria do Restaurante Murças" data-pt-alt="Fotografia 5 da galeria do Restaurante Murças" data-en-alt="Gallery photo 5 of Restaurante Murças" loading="lazy" decoding="async"></button>
+          <button class="gallery-photo" type="button" aria-label="Abrir fotografia 6" data-pt-label="Abrir fotografia 6" data-en-label="Open photo 6"><img src="gallery/IMG_1342.jpeg" alt="Fotografia 6 da galeria do Restaurante Murças" data-pt-alt="Fotografia 6 da galeria do Restaurante Murças" data-en-alt="Gallery photo 6 of Restaurante Murças" loading="lazy" decoding="async"></button>
+          <button class="gallery-photo" type="button" aria-label="Abrir fotografia 7" data-pt-label="Abrir fotografia 7" data-en-label="Open photo 7"><img src="gallery/IMG_1343.jpeg" alt="Fotografia 7 da galeria do Restaurante Murças" data-pt-alt="Fotografia 7 da galeria do Restaurante Murças" data-en-alt="Gallery photo 7 of Restaurante Murças" loading="lazy" decoding="async"></button>
+          <button class="gallery-photo" type="button" aria-label="Abrir fotografia 8" data-pt-label="Abrir fotografia 8" data-en-label="Open photo 8"><img src="gallery/IMG_1344.jpeg" alt="Fotografia 8 da galeria do Restaurante Murças" data-pt-alt="Fotografia 8 da galeria do Restaurante Murças" data-en-alt="Gallery photo 8 of Restaurante Murças" loading="lazy" decoding="async"></button>
+          <button class="gallery-photo" type="button" aria-label="Abrir fotografia 9" data-pt-label="Abrir fotografia 9" data-en-label="Open photo 9"><img src="gallery/IMG_1345.jpeg" alt="Fotografia 9 da galeria do Restaurante Murças" data-pt-alt="Fotografia 9 da galeria do Restaurante Murças" data-en-alt="Gallery photo 9 of Restaurante Murças" loading="lazy" decoding="async"></button>
+          <button class="gallery-photo" type="button" aria-label="Abrir fotografia 10" data-pt-label="Abrir fotografia 10" data-en-label="Open photo 10"><img src="gallery/IMG_1346.jpeg" alt="Fotografia 10 da galeria do Restaurante Murças" data-pt-alt="Fotografia 10 da galeria do Restaurante Murças" data-en-alt="Gallery photo 10 of Restaurante Murças" loading="lazy" decoding="async"></button>
+          <button class="gallery-photo" type="button" aria-label="Abrir fotografia 11" data-pt-label="Abrir fotografia 11" data-en-label="Open photo 11"><img src="gallery/IMG_1347.jpeg" alt="Fotografia 11 da galeria do Restaurante Murças" data-pt-alt="Fotografia 11 da galeria do Restaurante Murças" data-en-alt="Gallery photo 11 of Restaurante Murças" loading="lazy" decoding="async"></button>
+          <button class="gallery-photo" type="button" aria-label="Abrir fotografia 12" data-pt-label="Abrir fotografia 12" data-en-label="Open photo 12"><img src="gallery/IMG_1348.jpeg" alt="Fotografia 12 da galeria do Restaurante Murças" data-pt-alt="Fotografia 12 da galeria do Restaurante Murças" data-en-alt="Gallery photo 12 of Restaurante Murças" loading="lazy" decoding="async"></button>
+          <button class="gallery-photo" type="button" aria-label="Abrir fotografia 13" data-pt-label="Abrir fotografia 13" data-en-label="Open photo 13"><img src="gallery/IMG_1349.jpeg" alt="Fotografia 13 da galeria do Restaurante Murças" data-pt-alt="Fotografia 13 da galeria do Restaurante Murças" data-en-alt="Gallery photo 13 of Restaurante Murças" loading="lazy" decoding="async"></button>
+          <button class="gallery-photo" type="button" aria-label="Abrir fotografia 14" data-pt-label="Abrir fotografia 14" data-en-label="Open photo 14"><img src="gallery/IMG_1350.jpeg" alt="Fotografia 14 da galeria do Restaurante Murças" data-pt-alt="Fotografia 14 da galeria do Restaurante Murças" data-en-alt="Gallery photo 14 of Restaurante Murças" loading="lazy" decoding="async"></button>
+          <button class="gallery-photo" type="button" aria-label="Abrir fotografia 15" data-pt-label="Abrir fotografia 15" data-en-label="Open photo 15"><img src="gallery/IMG_1351.jpeg" alt="Fotografia 15 da galeria do Restaurante Murças" data-pt-alt="Fotografia 15 da galeria do Restaurante Murças" data-en-alt="Gallery photo 15 of Restaurante Murças" loading="lazy" decoding="async"></button>
         </div>
       </div>
     </section>
+
+    <dialog class="gallery-lightbox" id="gallery-lightbox" aria-label="Fotografia ampliada" data-pt-label="Fotografia ampliada" data-en-label="Enlarged photo">
+      <button class="gallery-lightbox-close" type="button" aria-label="Fechar fotografia" data-pt-label="Fechar fotografia" data-en-label="Close photo">×</button>
+      <img class="gallery-lightbox-image" alt="">
+    </dialog>
 
     <section id="horarios" class="wrap">
       <div class="intro">
@@ -560,6 +615,9 @@
     const pageTitle = document.querySelector("title");
     const pageDescription = document.querySelector('meta[name="description"]');
     const mapFrame = document.querySelector(".map-card iframe");
+    const galleryDialog = document.querySelector("#gallery-lightbox");
+    const expandedImage = galleryDialog.querySelector(".gallery-lightbox-image");
+    let activeGalleryImage = null;
     let currentLanguage = document.documentElement.lang;
 
     function setMenuButtonLabel(isOpen) {
@@ -579,6 +637,7 @@
       document.querySelectorAll("[data-pt-alt][data-en-alt]").forEach((image) => {
         image.alt = image.dataset[`${language}Alt`];
       });
+      if (activeGalleryImage) expandedImage.alt = activeGalleryImage.alt;
       document.querySelectorAll("[data-pt-label][data-en-label]").forEach((element) => {
         element.setAttribute("aria-label", element.dataset[`${language}Label`]);
       });
@@ -610,6 +669,23 @@
 
     languageButton.addEventListener("click", () => {
       setLanguage(currentLanguage === "pt" ? "en" : "pt");
+    });
+
+    document.querySelectorAll(".gallery-photo").forEach((button) => {
+      button.addEventListener("click", () => {
+        activeGalleryImage = button.querySelector("img");
+        expandedImage.src = activeGalleryImage.src;
+        expandedImage.alt = activeGalleryImage.alt;
+        galleryDialog.showModal();
+      });
+    });
+
+    galleryDialog.querySelector(".gallery-lightbox-close").addEventListener("click", () => {
+      galleryDialog.close();
+    });
+
+    galleryDialog.addEventListener("click", (event) => {
+      if (event.target === galleryDialog) galleryDialog.close();
     });
 
     menu.querySelectorAll("a").forEach((link) => {
