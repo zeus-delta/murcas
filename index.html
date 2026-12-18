@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Restaurante Murças | Funchal, Madeira</title>
-  <meta name="description" content="Discover Restaurante Murças in Funchal, Madeira.">
+  <title data-pt="Restaurante Murças | Funchal, Madeira" data-en="Murças Restaurant | Funchal, Madeira">Restaurante Murças | Funchal, Madeira</title>
+  <meta name="description" content="Descubra o Restaurante Murças no Funchal, Madeira." data-pt="Descubra o Restaurante Murças no Funchal, Madeira." data-en="Discover Restaurante Murças in Funchal, Madeira.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
@@ -42,6 +42,11 @@
       justify-content: space-between;
       position: relative;
     }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
     .brand {
       display: flex;
       flex-direction: column;
@@ -68,12 +73,27 @@
       background: transparent;
       cursor: pointer;
     }
+    .language-toggle {
+      min-width: 44px;
+      min-height: 44px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      font-size: 1.45rem;
+      line-height: 1;
+    }
+    .language-toggle:hover { background: rgb(243 236 217 / 14%); }
     .menu-toggle span {
       width: 24px;
       height: 2px;
       background: var(--cream);
     }
     .menu-toggle:focus-visible,
+    .language-toggle:focus-visible,
     .menu-panel a:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 3px;
@@ -359,39 +379,49 @@
     <section class="hero">
       <header>
         <div class="wrap nav">
-          <a class="brand" href="#" aria-label="Murça, Madeira Cuisine">
-            <span class="brand-name">Murça</span>
-            <span class="brand-subtitle">Madeira Cuisine</span>
+          <a class="brand" href="#" aria-label="Murças, Cozinha Madeirense" data-pt-label="Murças, Cozinha Madeirense" data-en-label="Murças, Madeira Cuisine">
+            <span class="brand-name">Murças</span>
+            <span class="brand-subtitle" data-pt="Cozinha Madeirense" data-en="Madeira Cuisine">Cozinha Madeirense</span>
           </a>
-          <button class="menu-toggle"
-                  type="button"
-                  aria-label="Open menu"
-                  aria-expanded="false"
-                  aria-controls="site-menu">
-            <span></span>
-            <span></span>
-          </button>
-          <nav id="site-menu" class="menu-panel" aria-label="Main navigation" hidden>
-            <a href="#menu">Menu</a>
-            <a href="#sobre">Sobre</a>
-            <a href="#galeria">Galeria</a>
-            <a href="#horarios">Horários</a>
-            <a href="#localizacao">Visite-nos</a>
-          </nav>
+          <div class="nav-actions">
+            <button class="language-toggle"
+                    type="button"
+                    aria-label="Mudar para inglês"
+                    title="Mudar para inglês">
+              <span aria-hidden="true">🇬🇧</span>
+            </button>
+            <button class="menu-toggle"
+                    type="button"
+                    aria-label="Abrir menu"
+                    data-pt-label="Abrir menu"
+                    data-en-label="Open menu"
+                    aria-expanded="false"
+                    aria-controls="site-menu">
+              <span></span>
+              <span></span>
+            </button>
+            <nav id="site-menu" class="menu-panel" aria-label="Navegação principal" data-pt-label="Navegação principal" data-en-label="Main navigation" hidden>
+              <a href="#menu">Menu</a>
+              <a href="#sobre" data-pt="Sobre" data-en="About">Sobre</a>
+              <a href="#galeria" data-pt="Galeria" data-en="Gallery">Galeria</a>
+              <a href="#horarios" data-pt="Horários" data-en="Opening hours">Horários</a>
+              <a href="#localizacao" data-pt="Visite-nos" data-en="Visit us">Visite-nos</a>
+            </nav>
+          </div>
         </div>
       </header>
       <div class="wrap hero-content">
         <div class="hero-title">
-          <span>Restaurante</span>
-          <h1>Murça</h1>
+          <span data-pt="Restaurante" data-en="Restaurant">Restaurante</span>
+          <h1>Murças</h1>
         </div>
-        <p class="hero-description" lang="pt">
+        <p class="hero-description" data-pt="A nossa cozinha representa a tradição madeirense." data-en="Our cuisine represents the Madeiran tradition.">
           A nossa cozinha representa a tradição madeirense.
         </p>
-        <div class="hero-hours" lang="pt">
+        <div class="hero-hours">
           <dl class="hero-hours-list">
-            <div><dt>Segunda–Sábado</dt><dd>09:00–22:00</dd></div>
-            <div><dt>Domingo</dt><dd>Fechado</dd></div>
+            <div><dt data-pt="Segunda–Sábado" data-en="Monday–Saturday">Segunda–Sábado</dt><dd>09:00–22:00</dd></div>
+            <div><dt data-pt="Domingo" data-en="Sunday">Domingo</dt><dd data-pt="Fechado" data-en="Closed">Fechado</dd></div>
           </dl>
         </div>
       </div>
@@ -400,48 +430,47 @@
     <section id="menu" class="menu-section">
       <div class="wrap">
         <h2 class="menu-title">
-          <span>Our</span>
-          <span>Menu</span>
+          Menu
         </h2>
-        <p class="menu-placeholder">Menu photos and details coming soon.</p>
+        <p class="menu-placeholder" data-pt="Fotografias e detalhes do menu em breve." data-en="Menu photos and details coming soon.">Fotografias e detalhes do menu em breve.</p>
       </div>
     </section>
 
-    <section id="sobre" class="wrap" lang="pt">
+    <section id="sobre" class="wrap">
       <div class="about-content">
-        <h2>Sobre</h2>
+        <h2 data-pt="Sobre" data-en="About">Sobre</h2>
         <div class="cards">
           <article class="card">
-            <h3>Culinária</h3>
-            <p>Mediterrâneo, Europeia, Portuguesa</p>
+            <h3 data-pt="Culinária" data-en="Cuisine">Culinária</h3>
+            <p data-pt="Mediterrâneo, Europeia, Portuguesa" data-en="Mediterranean, European, Portuguese">Mediterrâneo, Europeia, Portuguesa</p>
           </article>
           <article class="card">
-            <h3>Tipos de refeições</h3>
+            <h3 data-pt="Tipos de refeições" data-en="Meal types">Tipos de refeições</h3>
             <ul>
-              <li>Almoço</li>
-              <li>Jantar</li>
-              <li>Últimas horas da noite</li>
+              <li data-pt="Almoço" data-en="Lunch">Almoço</li>
+              <li data-pt="Jantar" data-en="Dinner">Jantar</li>
+              <li data-pt="Últimas horas da noite" data-en="Late-night dining">Últimas horas da noite</li>
             </ul>
           </article>
           <article class="card">
-            <h3>Dietas especiais</h3>
+            <h3 data-pt="Dietas especiais" data-en="Special diets">Dietas especiais</h3>
             <ul>
-              <li>Adequado a vegetarianos</li>
+              <li data-pt="Adequado a vegetarianos" data-en="Vegetarian-friendly">Adequado a vegetarianos</li>
             </ul>
           </article>
           <article class="card">
-            <h3>Funcionalidades</h3>
+            <h3 data-pt="Funcionalidades" data-en="Features">Funcionalidades</h3>
             <ul>
-              <li>Aceita cartão de crédito</li>
-              <li>Acessível a cadeiras de rodas</li>
-              <li>Apenas dinheiro</li>
-              <li>Bebidas alcoólicas</li>
-              <li>Lugares sentados</li>
-              <li>Mesas ao ar livre</li>
-              <li>Reservas</li>
-              <li>Serve bebidas alcoólicas</li>
-              <li>Serviço de mesa</li>
-              <li>Tem cadeiras de papa</li>
+              <li data-pt="Aceita cartão de crédito" data-en="Accepts credit cards">Aceita cartão de crédito</li>
+              <li data-pt="Acessível a cadeiras de rodas" data-en="Wheelchair accessible">Acessível a cadeiras de rodas</li>
+              <li data-pt="Apenas dinheiro" data-en="Cash only">Apenas dinheiro</li>
+              <li data-pt="Bebidas alcoólicas" data-en="Alcoholic beverages">Bebidas alcoólicas</li>
+              <li data-pt="Lugares sentados" data-en="Seating">Lugares sentados</li>
+              <li data-pt="Mesas ao ar livre" data-en="Outdoor seating">Mesas ao ar livre</li>
+              <li data-pt="Reservas" data-en="Reservations">Reservas</li>
+              <li data-pt="Serve bebidas alcoólicas" data-en="Serves alcohol">Serve bebidas alcoólicas</li>
+              <li data-pt="Serviço de mesa" data-en="Table service">Serviço de mesa</li>
+              <li data-pt="Tem cadeiras de papa" data-en="Highchairs available">Tem cadeiras de papa</li>
               <li>Visa</li>
               <li>Wi-Fi gratuito</li>
             </ul>
@@ -450,49 +479,49 @@
       </div>
     </section>
 
-    <section id="galeria" class="wrap" lang="pt">
+    <section id="galeria" class="wrap">
       <div class="gallery-content">
-        <h2>Galeria</h2>
+        <h2 data-pt="Galeria" data-en="Gallery">Galeria</h2>
         <div class="gallery-grid">
-          <img src="gallery/IMG_1337.jpeg" alt="Fotografia 1 da galeria do Restaurante Murça" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1338.jpeg" alt="Fotografia 2 da galeria do Restaurante Murça" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1339.jpeg" alt="Fotografia 3 da galeria do Restaurante Murça" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1340.jpeg" alt="Fotografia 4 da galeria do Restaurante Murça" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1341.jpeg" alt="Fotografia 5 da galeria do Restaurante Murça" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1342.jpeg" alt="Fotografia 6 da galeria do Restaurante Murça" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1343.jpeg" alt="Fotografia 7 da galeria do Restaurante Murça" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1344.jpeg" alt="Fotografia 8 da galeria do Restaurante Murça" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1345.jpeg" alt="Fotografia 9 da galeria do Restaurante Murça" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1346.jpeg" alt="Fotografia 10 da galeria do Restaurante Murça" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1347.jpeg" alt="Fotografia 11 da galeria do Restaurante Murça" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1348.jpeg" alt="Fotografia 12 da galeria do Restaurante Murça" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1349.jpeg" alt="Fotografia 13 da galeria do Restaurante Murça" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1350.jpeg" alt="Fotografia 14 da galeria do Restaurante Murça" loading="lazy" decoding="async">
-          <img src="gallery/IMG_1351.jpeg" alt="Fotografia 15 da galeria do Restaurante Murça" loading="lazy" decoding="async">
+          <img src="gallery/IMG_1337.jpeg" alt="Fotografia 1 da galeria do Restaurante Murças" data-pt-alt="Fotografia 1 da galeria do Restaurante Murças" data-en-alt="Gallery photo 1 of Restaurante Murças" loading="lazy" decoding="async">
+          <img src="gallery/IMG_1338.jpeg" alt="Fotografia 2 da galeria do Restaurante Murças" data-pt-alt="Fotografia 2 da galeria do Restaurante Murças" data-en-alt="Gallery photo 2 of Restaurante Murças" loading="lazy" decoding="async">
+          <img src="gallery/IMG_1339.jpeg" alt="Fotografia 3 da galeria do Restaurante Murças" data-pt-alt="Fotografia 3 da galeria do Restaurante Murças" data-en-alt="Gallery photo 3 of Restaurante Murças" loading="lazy" decoding="async">
+          <img src="gallery/IMG_1340.jpeg" alt="Fotografia 4 da galeria do Restaurante Murças" data-pt-alt="Fotografia 4 da galeria do Restaurante Murças" data-en-alt="Gallery photo 4 of Restaurante Murças" loading="lazy" decoding="async">
+          <img src="gallery/IMG_1341.jpeg" alt="Fotografia 5 da galeria do Restaurante Murças" data-pt-alt="Fotografia 5 da galeria do Restaurante Murças" data-en-alt="Gallery photo 5 of Restaurante Murças" loading="lazy" decoding="async">
+          <img src="gallery/IMG_1342.jpeg" alt="Fotografia 6 da galeria do Restaurante Murças" data-pt-alt="Fotografia 6 da galeria do Restaurante Murças" data-en-alt="Gallery photo 6 of Restaurante Murças" loading="lazy" decoding="async">
+          <img src="gallery/IMG_1343.jpeg" alt="Fotografia 7 da galeria do Restaurante Murças" data-pt-alt="Fotografia 7 da galeria do Restaurante Murças" data-en-alt="Gallery photo 7 of Restaurante Murças" loading="lazy" decoding="async">
+          <img src="gallery/IMG_1344.jpeg" alt="Fotografia 8 da galeria do Restaurante Murças" data-pt-alt="Fotografia 8 da galeria do Restaurante Murças" data-en-alt="Gallery photo 8 of Restaurante Murças" loading="lazy" decoding="async">
+          <img src="gallery/IMG_1345.jpeg" alt="Fotografia 9 da galeria do Restaurante Murças" data-pt-alt="Fotografia 9 da galeria do Restaurante Murças" data-en-alt="Gallery photo 9 of Restaurante Murças" loading="lazy" decoding="async">
+          <img src="gallery/IMG_1346.jpeg" alt="Fotografia 10 da galeria do Restaurante Murças" data-pt-alt="Fotografia 10 da galeria do Restaurante Murças" data-en-alt="Gallery photo 10 of Restaurante Murças" loading="lazy" decoding="async">
+          <img src="gallery/IMG_1347.jpeg" alt="Fotografia 11 da galeria do Restaurante Murças" data-pt-alt="Fotografia 11 da galeria do Restaurante Murças" data-en-alt="Gallery photo 11 of Restaurante Murças" loading="lazy" decoding="async">
+          <img src="gallery/IMG_1348.jpeg" alt="Fotografia 12 da galeria do Restaurante Murças" data-pt-alt="Fotografia 12 da galeria do Restaurante Murças" data-en-alt="Gallery photo 12 of Restaurante Murças" loading="lazy" decoding="async">
+          <img src="gallery/IMG_1349.jpeg" alt="Fotografia 13 da galeria do Restaurante Murças" data-pt-alt="Fotografia 13 da galeria do Restaurante Murças" data-en-alt="Gallery photo 13 of Restaurante Murças" loading="lazy" decoding="async">
+          <img src="gallery/IMG_1350.jpeg" alt="Fotografia 14 da galeria do Restaurante Murças" data-pt-alt="Fotografia 14 da galeria do Restaurante Murças" data-en-alt="Gallery photo 14 of Restaurante Murças" loading="lazy" decoding="async">
+          <img src="gallery/IMG_1351.jpeg" alt="Fotografia 15 da galeria do Restaurante Murças" data-pt-alt="Fotografia 15 da galeria do Restaurante Murças" data-en-alt="Gallery photo 15 of Restaurante Murças" loading="lazy" decoding="async">
         </div>
       </div>
     </section>
 
-    <section id="horarios" class="wrap" lang="pt">
+    <section id="horarios" class="wrap">
       <div class="intro">
-        <h2>Horários</h2>
+        <h2 data-pt="Horários" data-en="Opening hours">Horários</h2>
         <table class="hours-table">
           <tbody>
-            <tr><th scope="row">Domingo</th><td>Fechado</td></tr>
-            <tr><th scope="row">Segunda</th><td>9:00 - 22:00</td></tr>
-            <tr><th scope="row">Terça</th><td>9:00 - 22:00</td></tr>
-            <tr><th scope="row">Quarta</th><td>9:00 - 22:00</td></tr>
-            <tr><th scope="row">Quinta</th><td>9:00 - 22:00</td></tr>
-            <tr><th scope="row">Sexta</th><td>9:00 - 22:00</td></tr>
-            <tr><th scope="row">Sábado</th><td>9:00 - 22:00</td></tr>
+            <tr><th scope="row" data-pt="Domingo" data-en="Sunday">Domingo</th><td data-pt="Fechado" data-en="Closed">Fechado</td></tr>
+            <tr><th scope="row" data-pt="Segunda" data-en="Monday">Segunda</th><td>9:00 - 22:00</td></tr>
+            <tr><th scope="row" data-pt="Terça" data-en="Tuesday">Terça</th><td>9:00 - 22:00</td></tr>
+            <tr><th scope="row" data-pt="Quarta" data-en="Wednesday">Quarta</th><td>9:00 - 22:00</td></tr>
+            <tr><th scope="row" data-pt="Quinta" data-en="Thursday">Quinta</th><td>9:00 - 22:00</td></tr>
+            <tr><th scope="row" data-pt="Sexta" data-en="Friday">Sexta</th><td>9:00 - 22:00</td></tr>
+            <tr><th scope="row" data-pt="Sábado" data-en="Saturday">Sábado</th><td>9:00 - 22:00</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section id="localizacao" class="wrap" lang="pt">
+    <section id="localizacao" class="wrap">
       <div class="intro">
-        <h2>Visite-nos</h2>
+        <h2 data-pt="Visite-nos" data-en="Visit us">Visite-nos</h2>
         <p class="map-address">
           Rua das Murcas, Nº 81, Funchal, Madeira 9000-058, Portugal
         </p>
@@ -507,7 +536,9 @@
         <div class="map-card">
           <iframe
             src="https://www.google.com/maps?q=Rua+das+Murcas,+N%C2%BA+81,+Funchal,+Madeira+9000-058+Portugal&amp;output=embed"
-            title="Mapa da localização do Restaurante Murça"
+            title="Mapa da localização do Restaurante Murças"
+            data-pt-title="Mapa da localização do Restaurante Murças"
+            data-en-title="Map showing the location of Restaurante Murças"
             tabindex="-1"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade">
@@ -519,23 +550,66 @@
   </main>
 
   <footer>
-    <div class="wrap">© Restaurante Murças · Funchal, Madeira</div>
+    <div class="wrap" data-pt="© Restaurante Murças · Funchal, Madeira" data-en="© Murças Restaurant · Funchal, Madeira">© Restaurante Murças · Funchal, Madeira</div>
   </footer>
   <script>
     const menuButton = document.querySelector(".menu-toggle");
     const menu = document.querySelector("#site-menu");
+    const languageButton = document.querySelector(".language-toggle");
+    const languageFlag = languageButton.querySelector("span");
+    const pageTitle = document.querySelector("title");
+    const pageDescription = document.querySelector('meta[name="description"]');
+    const mapFrame = document.querySelector(".map-card iframe");
+    let currentLanguage = document.documentElement.lang;
+
+    function setMenuButtonLabel(isOpen) {
+      const label = currentLanguage === "pt"
+        ? (isOpen ? "Fechar menu" : "Abrir menu")
+        : (isOpen ? "Close menu" : "Open menu");
+      menuButton.setAttribute("aria-label", label);
+    }
+
+    function setLanguage(language) {
+      currentLanguage = language;
+      document.documentElement.lang = language;
+
+      document.querySelectorAll("[data-pt][data-en]").forEach((element) => {
+        element.textContent = element.dataset[language];
+      });
+      document.querySelectorAll("[data-pt-alt][data-en-alt]").forEach((image) => {
+        image.alt = image.dataset[`${language}Alt`];
+      });
+      document.querySelectorAll("[data-pt-label][data-en-label]").forEach((element) => {
+        element.setAttribute("aria-label", element.dataset[`${language}Label`]);
+      });
+
+      pageTitle.textContent = pageTitle.dataset[language];
+      pageDescription.content = pageDescription.dataset[language];
+      mapFrame.title = mapFrame.dataset[`${language}Title`];
+
+      const switchToEnglish = language === "pt";
+      languageFlag.textContent = switchToEnglish ? "🇬🇧" : "🇵🇹";
+      const languageLabel = switchToEnglish ? "Mudar para inglês" : "Switch to Portuguese";
+      languageButton.setAttribute("aria-label", languageLabel);
+      languageButton.title = languageLabel;
+      setMenuButtonLabel(menuButton.getAttribute("aria-expanded") === "true");
+    }
 
     function closeMenu() {
       menu.hidden = true;
       menuButton.setAttribute("aria-expanded", "false");
-      menuButton.setAttribute("aria-label", "Open menu");
+      setMenuButtonLabel(false);
     }
 
     menuButton.addEventListener("click", () => {
       const isOpen = menuButton.getAttribute("aria-expanded") === "true";
       menu.hidden = isOpen;
       menuButton.setAttribute("aria-expanded", String(!isOpen));
-      menuButton.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+      setMenuButtonLabel(!isOpen);
+    });
+
+    languageButton.addEventListener("click", () => {
+      setLanguage(currentLanguage === "pt" ? "en" : "pt");
     });
 
     menu.querySelectorAll("a").forEach((link) => {
