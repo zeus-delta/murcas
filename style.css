@@ -582,21 +582,23 @@
 
 /* REVIEWS BUTTON */
 
-.reviews-button {
+.reviews-section .reviews-button {
   display: inline-block;
-  background: #ffffff;
+  background: #ffffff !important;
   color: #000000 !important;
   padding: 10px 24px;
+  border: none;
   border-radius: 5px;
   text-decoration: none !important;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
-  border: none;
+  width: auto;
+  margin-top: 25px;
   transition: background 0.3s ease;
 }
 
-.reviews-button:hover {
-  background: #e8e8e8;
+.reviews-section .reviews-button:hover {
+  background: #e8e8e8 !important;
   color: #000000 !important;
 }
 
