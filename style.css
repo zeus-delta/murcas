@@ -402,9 +402,9 @@
 
     @media (max-width: 700px) {
       .hero {
-        height: 100vh;
-        height: 100svh;
-        min-height: 0;
+        height: 70vh;
+        height: 70svh;
+        min-height: 440px;
       }
       .hero-content { min-height: 0; }
       .hero-title { left: 0; max-width: 36%; }
@@ -435,4 +435,13 @@
       .map-buttons { width: 100%; }
       .map-button { min-height: 44px; display: inline-flex; align-items: center; }
       section { padding: 40px 0; }
+    }
+
+    @media (max-width: 900px) and (max-height: 600px) and (orientation: landscape) {
+      .hero {
+        height: auto;
+        min-height: min(440px, 92svh);
+      }
+      .nav { min-height: 72px; }
+      .hero-content { min-height: min(368px, calc(92svh - 72px)); }
     }
