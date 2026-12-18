@@ -385,6 +385,21 @@
     .map-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     footer { padding: 25px 0; background: var(--green-deep); color: var(--cream); }
 
+    @media (min-width: 701px) and (max-width: 900px) {
+      .hero { min-height: min(680px, 90svh); }
+      .nav { min-height: 84px; }
+      .hero-content { min-height: 500px; }
+      .hero-title { max-width: 35%; }
+      .hero-title h1 { font-size: clamp(2.5rem, 5.5vw, 3.8rem); }
+      .hero-description { max-width: 30%; font-size: .95rem; }
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+        gap: 14px;
+      }
+      .map-card { height: min(55svh, 420px); min-height: 320px; }
+      section { padding: 58px 0; }
+    }
+
     @media (max-width: 700px) {
       .hero { min-height: 100svh; }
       .hero-content { min-height: 420px; }
