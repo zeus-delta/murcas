@@ -263,7 +263,10 @@
         activeGalleryImage = button.querySelector("img");
         expandedImage.src = activeGalleryImage.src;
         expandedImage.alt = activeGalleryImage.alt;
+        const previousScrollY = window.scrollY;
         galleryDialog.showModal();
+        galleryDialog.querySelector(".gallery-lightbox-close").focus({ preventScroll: true });
+        window.scrollTo(0, previousScrollY);
       });
     });
 

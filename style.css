@@ -265,10 +265,12 @@
     .gallery-photo img { transition: transform .2s ease; }
     .gallery-photo:hover img { transform: scale(1.035); }
     .gallery-lightbox {
-      position: relative;
+      position: fixed;
+      inset: 0;
       width: min(94vw, 1100px);
       max-width: none;
       max-height: 92vh;
+      margin: auto;
       padding: 48px 16px 16px;
       overflow: visible;
       border: 1px solid rgb(243 236 217 / 35%);
