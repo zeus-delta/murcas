@@ -445,6 +445,7 @@
   .hero-hours-list dd {
     font-size: .75rem;
   }
+ }
 
     @media (max-width: 480px) {
       .nav { min-height: 78px; }
