@@ -584,8 +584,8 @@
 
 .reviews-section .reviews-button {
   display: inline-block;
-  background: #ffffff !important;
-  color: #000000 !important;
+  background: var(--green-raised) !important;
+  color: var(--cream) !important;
   padding: 10px 24px;
   border: none;
   border-radius: 5px;
