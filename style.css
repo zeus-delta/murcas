@@ -598,7 +598,7 @@
 }
 
 .reviews-section .reviews-button:hover {
-  background: #e8e8e8 !important;
-  color: #000000 !important;
+  background: var(--green-deep) !important;
+  color: var(--cream) !important;
 }
 
