@@ -472,24 +472,33 @@ previous.addEventListener("click", () => {
   turnPage("prev");
 });
 
-book.addEventListener("touchstart", (event) => {
-  touchStartX = event.changedTouches[0].screenX;
-}, { passive: true });
+let pointerStartX = null;
 
-book.addEventListener("touchend", (event) => {
-  const difference =
-    event.changedTouches[0].screenX - touchStartX;
+book.addEventListener("pointerdown", (event) => {
+  pointerStartX = event.clientX;
+  book.setPointerCapture(event.pointerId);
+});
+
+book.addEventListener("pointerup", (event) => {
+  if (pointerStartX === null) return;
+
+  const difference = event.clientX - pointerStartX;
+  pointerStartX = null;
 
   if (Math.abs(difference) < 45) return;
 
-  if (!isOpen && difference > 0) {
+  if (!isOpen) {
     openBook();
-  } else if (isOpen && difference < 0) {
+  } else if (difference < 0) {
     turnPage("next");
-  } else if (isOpen && difference > 0) {
+  } else {
     turnPage("prev");
   }
-}, { passive: true });
+});
+
+book.addEventListener("pointercancel", () => {
+  pointerStartX = null;
+});
 
 updateBook();
 </script>
