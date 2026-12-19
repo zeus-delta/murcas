@@ -671,6 +671,14 @@
   box-shadow: 0 15px 30px rgb(0 0 0 / 35%);
 }
 
+.book-spread {
+  visibility: hidden;
+}
+
+.book-stage.open .book-spread {
+  visibility: visible;
+}
+
 .book-page {
   background: var(--cream);
   border: 1px solid #c9b991;
