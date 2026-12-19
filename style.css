@@ -826,3 +826,21 @@
     background-repeat: no-repeat, no-repeat;
   }
 }
+
+@media (max-width: 700px) {
+  .hero {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1000 / 667;
+    background-size: auto, 100% auto;
+    background-position: center, top center;
+    background-repeat: no-repeat, no-repeat;
+  }
+
+  .hero-content {
+    min-height: 0;
+    height: 100%;
+    padding: 12px 0;
+    gap: 12px;
+  }
+}
