@@ -402,26 +402,49 @@
 
     @media (max-width: 700px) {
       .hero {
-        height: 70vh;
-        height: 70svh;
-        min-height: 440px;
-      }
-      .hero-content { min-height: 0; }
-      .hero-title { left: 0; max-width: 36%; }
-      .hero-title span { font-size: .68rem; }
-      .hero-title h1 { font-size: clamp(2.2rem, 9.5vw, 3.2rem); }
-      .hero-description { right: 0; max-width: 31%; font-size: .78rem; }
-      .hero-hours { bottom: 16px; }
-      .hero-hours-list dt,
-      .hero-hours-list dd { font-size: .7rem; }
-      .gallery-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-      .map-card { height: clamp(320px, 65svh, 420px); }
-      .map-address { font-size: .95rem; }
-      section { padding: 48px 0; }
-    }
+        height: auto;
+        min-height: 100svh;
+    } 
+            
+     .hero-content {
+       display: flex;
+       flex-direction: column;
+       justify-content: center;
+       align-items: center;
+       gap: 30px;
+       min-height: 620px;
+       padding: 45px 0 35px;
+       text-align: center;
+  }
+
+  .hero-title,
+  .hero-description,
+  .hero-hours {
+    position: static;
+    transform: none;
+    max-width: 100%;
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero-title span { font-size: .68rem; }
+
+  .hero-title h1 {
+    font-size: clamp(2.8rem, 12vw, 4rem);
+  }
+
+  .hero-description {
+    font-size: .9rem;
+  }
+
+  .hero-hours {
+    margin-top: 5px;
+  }
+
+  .hero-hours-list dt,
+  .hero-hours-list dd {
+    font-size: .75rem;
+  }
 
     @media (max-width: 480px) {
       .nav { min-height: 78px; }
