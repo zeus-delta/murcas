@@ -66,13 +66,32 @@
     </section>
 
     <section id="menu" class="menu-section">
-      <div class="wrap">
-        <h2 class="menu-title">
-          Menu
-        </h2>
-        <p class="menu-placeholder" data-pt="Fotografias e detalhes do menu em breve." data-en="Menu photos and details coming soon.">Fotografias e detalhes do menu em breve.</p>
+  <div class="wrap">
+    <h2 class="menu-title" data-pt="O nosso menu" data-en="Our Menu">O nosso menu</h2>
+
+    <div class="digital-book" id="digital-book">
+      <button class="book-cover" id="book-cover" type="button"
+              aria-label="Abrir o menu">
+        <img src="gallery/Capadomenu.PNG" alt="Menu do Restaurante Murças">
+      </button>
+
+      <div class="book-inside" id="book-inside" hidden>
+        <div class="book-spread" id="book-spread">
+          <div class="book-page"></div>
+          <div class="book-page"></div>
+        </div>
       </div>
-    </section>
+    </div>
+
+    <div class="book-controls">
+      <button type="button" id="book-prev" disabled>‹</button>
+      <span id="book-page-number">Capa</span>
+      <button type="button" id="book-next">Abrir menu ›</button>
+    </div>
+
+    <p class="book-hint" data-pt="Deslize ou use as setas para folhear." data-en="Swipe or use the arrows to turn pages.">Deslize ou use as setas para folhear.</p>
+  </div>
+</section>
 
     <section id="sobre" class="wrap">
       <div class="about-content">
