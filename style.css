@@ -460,11 +460,6 @@
       .map-buttons { width: 100%; }
       .map-button { min-height: 44px; display: inline-flex; align-items: center; }
       section { padding: 40px 0; }
-      .reserve-button {
-      min-height: 34px;
-      padding: 6px 8px;
-      font-size: .68rem;
-     }
    }
 
     @media (max-width: 900px) and (max-height: 600px) and (orientation: landscape) {
