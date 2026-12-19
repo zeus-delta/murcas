@@ -75,6 +75,32 @@
       font-size: 1.45rem;
       line-height: 1;
     }
+    
+  .reserve-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid #d6bd82;
+  border-radius: 5px;
+  background: var(--cream);
+  color: var(--green-deep);
+  font-size: .82rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .2s ease;
+}
+
+.reserve-button:hover {
+  background: var(--cream-muted);
+}
+
+.reserve-button:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
     .language-toggle:hover { background: rgb(243 236 217 / 14%); }
     .menu-toggle span {
       width: 24px;
