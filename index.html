@@ -374,5 +374,94 @@
       if (event.key === "Escape") closeMenu();
     });
   </script>
+  <script>
+  const book = document.getElementById("digital-book");
+  const cover = document.getElementById("book-cover");
+  const inside = document.getElementById("book-inside");
+  const spread = document.getElementById("book-spread");
+  const previous = document.getElementById("book-prev");
+  const next = document.getElementById("book-next");
+  const pageNumber = document.getElementById("book-page-number");
+
+  let isOpen = false;
+  let currentSpread = 0;
+  const totalSpreads = 4;
+  let touchStartX = 0;
+
+  function updateBook() {
+    previous.disabled = !isOpen;
+    next.textContent = isOpen && currentSpread === totalSpreads - 1
+      ? "Fechar menu"
+      : isOpen ? "Próxima página ›" : "Abrir menu ›";
+
+    pageNumber.textContent = isOpen
+      ? `${currentSpread * 2 + 1}–${currentSpread * 2 + 2} / 8`
+      : "Capa";
+  }
+
+  function openBook() {
+    isOpen = true;
+    currentSpread = 0;
+    cover.hidden = true;
+    inside.hidden = false;
+    updateBook();
+  }
+
+  function closeBook() {
+    isOpen = false;
+    currentSpread = 0;
+    inside.hidden = true;
+    cover.hidden = false;
+    updateBook();
+  }
+
+  function turnNext() {
+    if (!isOpen) {
+      openBook();
+    } else if (currentSpread < totalSpreads - 1) {
+      currentSpread++;
+      spread.classList.add("turning");
+      setTimeout(() => spread.classList.remove("turning"), 250);
+      updateBook();
+    } else {
+      closeBook();
+    }
+  }
+
+  function turnPrevious() {
+    if (currentSpread > 0) {
+      currentSpread--;
+      spread.classList.add("turning");
+      setTimeout(() => spread.classList.remove("turning"), 250);
+      updateBook();
+    } else {
+      closeBook();
+    }
+  }
+
+  cover.addEventListener("click", openBook);
+  next.addEventListener("click", turnNext);
+  previous.addEventListener("click", turnPrevious);
+
+  book.addEventListener("touchstart", (event) => {
+    touchStartX = event.changedTouches[0].screenX;
+  }, { passive: true });
+
+  book.addEventListener("touchend", (event) => {
+    const difference = event.changedTouches[0].screenX - touchStartX;
+
+    if (Math.abs(difference) < 45) return;
+
+    if (!isOpen && difference > 0) {
+      openBook();
+    } else if (isOpen && difference < 0) {
+      turnNext();
+    } else if (isOpen && difference > 0) {
+      turnPrevious();
+    }
+  }, { passive: true });
+
+  updateBook();
+</script>
 </body>
 </html>
