@@ -656,6 +656,7 @@
 
 .book-stage.open {
   width: 100%;
+  aspect-ratio: 2 / 1.414;
 }
 
 .book-spread {
