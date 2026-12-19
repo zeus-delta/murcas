@@ -584,8 +584,8 @@
 
 .reviews-section .reviews-button {
   display: inline-block;
-  background: var(--green-raised) !important;
-  color: var(--cream) !important;
+  background: var(--cream) !important;
+  color: var(--green-deep) !important;
   padding: 10px 24px;
   border: none;
   border-radius: 5px;
@@ -598,7 +598,7 @@
 }
 
 .reviews-section .reviews-button:hover {
-  background: var(--green-deep) !important;
-  color: var(--cream) !important;
+  background: var(--cream-muted) !important;
+  color: var(--green-deep) !important;
 }
 
