@@ -934,3 +934,55 @@
   background: rgba(243, 236, 217, 0.15);
   border-color: var(--cream);
 }
+
+/* ==========================================
+   PHONE HEADER - MAXIMUM 480PX
+   Desktop, iPad and tablets unchanged
+   ========================================== */
+
+@media screen and (max-width: 480px) {
+
+  /* Left side: restaurant name */
+  .brand-name {
+    font-size: 1.9rem;
+  }
+
+  .brand-subtitle {
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    margin-top: 5px;
+  }
+
+  /* Right side: navigation group */
+  .nav-actions {
+    gap: 5px;
+    transform: translateX(4px);
+  }
+
+  /* Reservation button */
+  .reserve-button {
+    min-height: 30px;
+    padding: 5px 8px;
+    font-size: 0.62rem;
+    letter-spacing: 0.03em;
+  }
+
+  /* English flag */
+  .language-toggle {
+    min-width: 36px;
+    min-height: 38px;
+    font-size: 1.2rem;
+  }
+
+  /* Hamburger menu */
+  .menu-toggle {
+    width: 38px;
+    height: 38px;
+    gap: 5px;
+  }
+
+  .menu-toggle span {
+    width: 21px;
+  }
+
+}
