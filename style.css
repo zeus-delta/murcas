@@ -997,3 +997,8 @@
   }
 
 }
+
+/* More space between map and Facebook button */
+.facebook-link {
+  margin-top: 30px;
+}
