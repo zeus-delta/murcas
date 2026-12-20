@@ -909,3 +909,44 @@
 .facebook-link svg {
   flex-shrink: 0;
 }
+
+/* HEADER RESERVATION BUTTON */
+.reserve-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 7px 13px;
+  border: 1px solid var(--cream);
+  border-radius: 5px;
+  background: var(--cream);
+  color: var(--green-deep);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background .25s ease, transform .25s ease;
+}
+
+.reserve-button:hover {
+  background: var(--cream-muted);
+  transform: translateY(-1px);
+}
+
+.reserve-button:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .nav-actions {
+    gap: 5px;
+  }
+
+  .reserve-button {
+    padding: 7px 9px;
+    font-size: .68rem;
+  }
+}
