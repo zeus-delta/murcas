@@ -986,3 +986,14 @@
   }
 
 }
+
+/* AVALIAÇÕES - ONE REVIEW PER ROW ON MOBILE */
+@media screen and (max-width: 700px) {
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+}
