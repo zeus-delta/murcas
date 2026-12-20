@@ -377,7 +377,11 @@
       languageButton.setAttribute("aria-label", languageLabel);
       languageButton.title = languageLabel;
       setMenuButtonLabel(menuButton.getAttribute("aria-expanded") === "true");
-    }
+      
+      if (typeof updateBook === "function") {
+        updateBook();
+      }
+      }
 
     function closeMenu() {
       menu.hidden = true;
@@ -439,19 +443,28 @@ const totalSpreads = 4;
 let touchStartX = 0;
 let isTurning = false;
 
+
 function updateBook() {
   previous.disabled = !isOpen || isTurning;
 
+  const isPortuguese = currentLanguage === "pt";
+
   next.textContent = !isOpen
-    ? "Abrir menu ›"
+    ? (isPortuguese ? "Abrir menu ›" : "Open menu ›")
     : currentSpread === totalSpreads - 1
-      ? "Fechar menu"
-      : "Próxima página ›";
+      ? (isPortuguese ? "Fechar menu" : "Close menu")
+      : (isPortuguese ? "Próxima página ›" : "Next page ›");
 
   pageNumber.textContent = isOpen
     ? `${currentSpread * 2 + 1}–${currentSpread * 2 + 2} / 8`
-    : "Capa";
+    : (isPortuguese ? "Capa" : "Cover");
+
+  cover.setAttribute(
+    "aria-label",
+    isPortuguese ? "Abrir o menu" : "Open the menu"
+  );
 }
+
 
 function openBook() {
   if (isOpen) return;
