@@ -877,3 +877,35 @@
     min-height: 0;
   }
 }
+
+/* FACEBOOK LINK */
+.facebook-link {
+  margin: 0 0 22px;
+}
+
+.facebook-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: var(--cream);
+  color: var(--green-deep);
+  border-radius: 5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .3s ease, transform .3s ease;
+}
+
+.facebook-link a:hover {
+  background: var(--cream-muted);
+  transform: translateY(-2px);
+}
+
+.facebook-link a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.facebook-link svg {
+  flex-shrink: 0;
+}
