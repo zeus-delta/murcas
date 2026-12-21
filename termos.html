@@ -14,9 +14,60 @@
 
 <body>
 
-  <header>
-    <!-- Website header will go here -->
-  </header>
+  
+<header>
+  <div class="wrap nav">
+
+    <a class="brand" href="index.html"
+       aria-label="Murças, Cozinha Madeirense"
+       data-pt-label="Murças, Cozinha Madeirense"
+       data-en-label="Murças, Madeira Cuisine">
+      <span class="brand-name">Murças</span>
+      <span class="brand-subtitle"
+            data-pt="Cozinha Madeirense"
+            data-en="Madeira Cuisine">Cozinha Madeirense</span>
+    </a>
+
+    <div class="nav-actions">
+
+      <a class="reserve-button"
+         href="tel:+351291238702"
+         data-pt="Reservar"
+         data-en="Book">
+        Reservar
+      </a>
+
+      <button class="language-toggle" type="button"
+              aria-label="Mudar para inglês"
+              title="Mudar para inglês">
+        <span aria-hidden="true">🇬🇧</span>
+      </button>
+
+      <button class="menu-toggle" type="button"
+              aria-label="Abrir menu"
+              data-pt-label="Abrir menu"
+              data-en-label="Open menu"
+              aria-expanded="false"
+              aria-controls="site-menu">
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="site-menu" class="menu-panel"
+           aria-label="Navegação principal"
+           data-pt-label="Navegação principal"
+           data-en-label="Main navigation" hidden>
+        <a href="index.html#menu">Menu</a>
+        <a href="index.html#sobre" data-pt="Sobre" data-en="About">Sobre</a>
+        <a href="index.html#avaliacoes" data-pt="Avaliações" data-en="Reviews">Avaliações</a>
+        <a href="index.html#galeria" data-pt="Galeria" data-en="Gallery">Galeria</a>
+        <a href="index.html#horarios" data-pt="Horários" data-en="Opening hours">Horários</a>
+        <a href="index.html#localizacao" data-pt="Visite-nos" data-en="Visit us">Visite-nos</a>
+      </nav>
+
+    </div>
+  </div>
+</header>
 
   <main>
     <section class="terms-section">
