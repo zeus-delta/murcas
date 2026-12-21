@@ -1002,3 +1002,76 @@
 .facebook-link {
   margin-top: 30px;
 }
+
+/* COOKIE CONSENT BANNER */
+
+.cookie-banner {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92%, 650px);
+  background: #24211e;
+  color: #fff;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.4);
+  z-index: 9999;
+}
+
+.cookie-banner[hidden] {
+  display: none;
+}
+
+.cookie-content h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+.cookie-content p {
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.cookie-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.cookie-buttons button {
+  padding: 11px 18px;
+  border: 1px solid #b99a69;
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+
+.cookie-buttons button:first-child {
+  background: #b99a69;
+  color: #211d18;
+}
+
+.cookie-buttons button:hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+  .cookie-banner {
+    bottom: 10px;
+    width: calc(100% - 28px);
+    padding: 18px;
+  }
+
+  .cookie-buttons {
+    flex-direction: column;
+  }
+
+  .cookie-buttons button {
+    width: 100%;
+  }
+}
