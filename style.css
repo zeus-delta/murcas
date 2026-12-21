@@ -1159,31 +1159,33 @@
 
 @media (max-width: 600px) {
   .menu-page-content {
-    padding: 10px 7px;
+    padding: 7px 5px;
+    line-height: 1.05;
   }
 
   .menu-page-heading {
-    margin-bottom: 8px;
-    font-size: 1rem;
+    margin-bottom: 5px;
+    padding-bottom: 3px;
+    font-size: .9rem;
   }
 
   .menu-page-category {
-    margin-bottom: 8px;
+    margin-bottom: 5px;
   }
 
   .menu-page-category h4 {
-    margin-bottom: 4px;
-    font-size: .55rem;
+    margin-bottom: 2px;
+    font-size: .5rem;
   }
 
   .menu-item {
-    gap: 3px;
-    margin-bottom: 5px;
-    font-size: .65rem;
-    line-height: 1.1;
+    gap: 2px;
+    margin-bottom: 2px;
+    font-size: .58rem;
+    line-height: 1.05;
   }
 
   .menu-item-price {
-    font-size: .57rem;
+    font-size: .52rem;
   }
 }
