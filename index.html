@@ -576,9 +576,13 @@
     });
 
     cookieSettings.addEventListener("click", () => {
-      localStorage.removeItem("murcas-cookie-consent");
-      cookieBanner.hidden = false;
-    });
+  const savedChoice = localStorage.getItem("murcas-cookie-consent");
+
+  googleMapsConsent.checked = savedChoice === "accepted";
+
+  cookieBanner.hidden = true;
+  cookiePreferences.hidden = false;
+});
     
     const cookieSettingsLink = document.getElementById("cookie-settings-link");
 
