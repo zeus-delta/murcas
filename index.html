@@ -588,7 +588,12 @@
 
 cookieSettingsLink.addEventListener("click", (event) => {
   event.preventDefault();
-  cookieBanner.hidden = false;
+
+  const savedChoice = localStorage.getItem("murcas-cookie-consent");
+  googleMapsConsent.checked = savedChoice === "accepted";
+
+  cookieBanner.hidden = true;
+  cookiePreferences.hidden = false;
 });
     
   </script>
