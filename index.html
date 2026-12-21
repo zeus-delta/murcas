@@ -381,6 +381,46 @@
   </div>
 </div>
 
+<div id="cookie-preferences" class="cookie-banner" hidden>
+  <div class="cookie-content">
+
+    <h2 data-pt="Preferências de Cookies"
+        data-en="Cookie Preferences">
+      Preferências de Cookies
+    </h2>
+
+    <p data-pt="Pode escolher se permite o carregamento do mapa Google Maps."
+       data-en="You can choose whether to allow the Google Maps content to load.">
+      Pode escolher se permite o carregamento do mapa Google Maps.
+    </p>
+
+    <label>
+      <input type="checkbox" id="google-maps-consent">
+      <span data-pt="Permitir Google Maps"
+            data-en="Allow Google Maps">
+        Permitir Google Maps
+      </span>
+    </label>
+
+    <div class="cookie-buttons">
+      <button type="button" id="save-cookie-preferences"
+              data-pt="Guardar preferências"
+              data-en="Save preferences">
+        Guardar preferências
+      </button>
+
+      <button type="button" id="close-cookie-preferences"
+              data-pt="Cancelar"
+              data-en="Cancel">
+        Cancelar
+      </button>
+    </div>
+
+  </div>
+</div>
+
+
+
 
   <script>
     const navigationEntry = performance.getEntriesByType("navigation")[0];
