@@ -595,6 +595,17 @@ cookieSettingsLink.addEventListener("click", (event) => {
   cookieBanner.hidden = true;
   cookiePreferences.hidden = false;
 });
+
+saveCookiePreferences.addEventListener("click", () => {
+  const choice = googleMapsConsent.checked ? "accepted" : "rejected";
+  saveCookieChoice(choice);
+  cookiePreferences.hidden = true;
+});
+
+closeCookiePreferences.addEventListener("click", () => {
+  cookiePreferences.hidden = true;
+  cookieBanner.hidden = false;
+});
     
   </script>
   <script>
