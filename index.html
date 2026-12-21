@@ -675,7 +675,7 @@ let turnDirection = "next";
 let pointerStartX = null;
 
 const menuPages = [
-  // PAGE 1
+  // PAGE 1 — SOUPS
   [
     {
       title: { pt: "SOPA", en: "SOUPS" },
@@ -684,30 +684,29 @@ const menuPages = [
         ["Sopa de tomate e cebola", "Tomato and onion soup", "5,00€"],
         ["Sopa de peixe", "Fish soup", "6,50€"]
       ]
-    },
+    }
+  ],
+
+  // PAGE 2 — STARTERS
+  [
     {
       title: { pt: "ENTRADAS", en: "STARTERS" },
       items: [
         ["Bolo do caco", "Madeiran bread", "3,00€"],
         ["Melão com presunto", "Melon with cured ham", "10,00€"],
         ["Lapas grelhadas", "Grilled limpets", "11,00€"],
-        ["Mexilhão", "Mussels", "14,00€"]
-      ]
-    }
-  ],
-
-  // PAGE 2
-  [
-    {
-      title: { pt: "ENTRADAS", en: "STARTERS" },
-      items: [
+        ["Mexilhão", "Mussels", "14,00€"],
         ["Gambas salteadas", "Sautéed prawns", "16,00€"],
         ["Salada mista", "Mixed salad", "8,50€"],
         ["Salada de atum ou sardinha", "Tuna or sardine salad", "9,50€"],
         ["Pastéis de bacalhau", "Codfish cakes", "7,00€"],
         ["Rissóis de camarão", "Prawn rissoles", "7,00€"]
       ]
-    },
+    }
+  ],
+
+  // PAGE 3 — OMELETTES
+  [
     {
       title: { pt: "OMELETAS", en: "OMELETTES" },
       items: [
@@ -717,7 +716,7 @@ const menuPages = [
     }
   ],
 
-  // PAGE 3
+  // PAGE 4 — SALADS
   [
     {
       title: { pt: "SALADAS", en: "SALADS" },
@@ -732,7 +731,7 @@ const menuPages = [
     }
   ],
 
-  // PAGE 4
+  // PAGE 5 — PASTA
   [
     {
       title: { pt: "MASSAS", en: "PASTA" },
@@ -741,81 +740,57 @@ const menuPages = [
         ["Esparguete al pesto", "Spaghetti with pesto", "9,00€"],
         ["Lasanha bolonhesa", "Bolognese lasagne", "13,00€"]
       ]
-    },
+    }
+  ],
+
+  // PAGE 6 — FISH
+  [
     {
       title: { pt: "PEIXE", en: "FISH" },
       items: [
         ["Espada madeirense", "Madeiran scabbardfish", "13,00€"],
         ["Espada delícia (banana e maracujá)", "Scabbardfish Delícia (banana and passion fruit)", "14,00€"],
         ["Espada camarão", "Scabbardfish with prawns", "15,50€"],
-        ["Bife de atum à murças", "Murças-style tuna steak", "15,00€"]
-      ]
-    }
-  ],
-
-  // PAGE 5
-  [
-    {
-      title: { pt: "PEIXE", en: "FISH" },
-      items: [
+        ["Bife de atum à murças", "Murças-style tuna steak", "15,00€"],
         ["Dourada grelhada", "Grilled sea bream", "11,00€"],
         ["Sardinhas grelhadas", "Grilled sardines", "14,00€"],
         ["Bacalhau à chefe (na telha)", "Chef's cod (served on a clay tile)", "19,00€"],
         ["Salmão à casa", "House-style salmon", "19,00€"],
         ["Lulas salteadas", "Sautéed squid", "17,00€"]
       ]
-    },
-    {
-      title: { pt: "CARNE", en: "MEAT" },
-      items: [
-        ["Espetada regional", "Traditional regional meat skewer", "14,50€"],
-        ["Bife na pedra", "Steak on a hot stone", "23,00€"]
-      ]
     }
   ],
 
-  // PAGE 6
+  // PAGE 7 — MEAT
   [
     {
       title: { pt: "CARNE", en: "MEAT" },
       items: [
+        ["Espetada regional", "Traditional regional meat skewer", "14,50€"],
+        ["Bife na pedra", "Steak on a hot stone", "23,00€"],
         ["Bife da casa (presunto e queijo)", "House steak (ham and cheese)", "16,00€"],
         ["Bife do lombo grelhado", "Grilled sirloin steak", "14,00€"],
         ["Bife pimenta", "Pepper steak", "15,00€"],
         ["Bife com cogumelos", "Steak with mushrooms", "15,00€"],
         ["Picado regional", "Traditional regional diced beef", "27,50€"],
         ["Arroz de pato", "Duck rice", "13,00€"],
-        ["Bife de frango (frutos silvestres)", "Chicken steak with berries", "16,00€"]
-      ]
-    }
-  ],
-
-  // PAGE 7
-  [
-    {
-      title: { pt: "CARNE", en: "MEAT" },
-      items: [
+        ["Bife de frango (frutos silvestres)", "Chicken steak with berries", "16,00€"],
         ["Hamburguer grelhada", "Grilled hamburger", "12,00€"],
         ["Carne em vinho e alhos", "Meat marinated in wine and garlic", "14,00€"],
         ["Costeleta de porco", "Pork chop", "11,00€"],
         ["Terra e mar", "Surf and turf", "19,00€"]
       ]
-    },
+    }
+  ],
+
+  // PAGE 8 — SNACKS
+  [
     {
       title: { pt: "SNACKS", en: "SNACKS" },
       items: [
         ["Pastéis de bacalhau", "Codfish cakes", "7,00€"],
         ["Rissóis de camarão", "Prawn rissoles", "7,00€"],
-        ["Bolo do caco", "Madeiran bread", "3,00€"]
-      ]
-    }
-  ],
-
-  // PAGE 8
-  [
-    {
-      title: { pt: "SNACKS", en: "SNACKS" },
-      items: [
+        ["Bolo do caco", "Madeiran bread", "3,00€"],
         ["Polvo d' escabeche", "Octopus escabeche", "19,00€"],
         ["Lulas salteadas", "Sautéed squid", "17,00€"],
         ["Milho frito", "Fried cornmeal", "7,00€"],
@@ -826,7 +801,6 @@ const menuPages = [
     }
   ]
 ];
-
 function renderMenuPage(pageIndex) {
   const page = menuPages[pageIndex];
   if (!page) return "";
