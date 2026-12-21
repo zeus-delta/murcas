@@ -537,6 +537,13 @@
       cookieBanner.hidden = false;
     });
     
+    const cookieSettingsLink = document.getElementById("cookie-settings-link");
+
+cookieSettingsLink.addEventListener("click", (event) => {
+  event.preventDefault();
+  cookieBanner.hidden = false;
+});
+    
   </script>
   <script>
   const book = document.getElementById("digital-book");
