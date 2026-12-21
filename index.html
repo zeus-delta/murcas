@@ -485,6 +485,50 @@
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") closeMenu();
     });
+    
+        // COOKIE CONSENT
+
+    const cookieBanner = document.getElementById("cookie-banner");
+    const acceptCookies = document.getElementById("cookie-accept");
+    const rejectCookies = document.getElementById("cookie-reject");
+    const cookieSettings = document.getElementById("cookie-settings");
+
+    function loadGoogleMap() {
+  if (mapFrame && mapFrame.dataset.src && !mapFrame.hasAttribute("src")) {
+    mapFrame.setAttribute("src", mapFrame.dataset.src);
+  }
+}
+
+    function saveCookieChoice(choice) {
+      localStorage.setItem("murcas-cookie-consent", choice);
+      cookieBanner.hidden = true;
+
+      if (choice === "accepted") {
+        loadGoogleMap();
+      }
+    }
+
+    const savedCookieChoice = localStorage.getItem("murcas-cookie-consent");
+
+    if (savedCookieChoice === "accepted") {
+      loadGoogleMap();
+    } else if (!savedCookieChoice) {
+      cookieBanner.hidden = false;
+    }
+
+    acceptCookies.addEventListener("click", () => {
+      saveCookieChoice("accepted");
+    });
+
+    rejectCookies.addEventListener("click", () => {
+      saveCookieChoice("rejected");
+    });
+
+    cookieSettings.addEventListener("click", () => {
+      localStorage.removeItem("murcas-cookie-consent");
+      cookieBanner.hidden = false;
+    });
+    
   </script>
   <script>
   const book = document.getElementById("digital-book");
