@@ -1090,3 +1090,100 @@
     width: 100%;
   }
 }
+
+
+/* DIGITAL MENU CONTENT */
+
+.menu-page-content {
+  height: 100%;
+  width: 100%;
+  padding: 18px 16px;
+  overflow: hidden;
+  color: #38283b;
+  text-align: left;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  line-height: 1.15;
+}
+
+.menu-page-heading {
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #b9a77f;
+  color: #38283b;
+  font-size: 1.35rem;
+  text-align: center;
+  letter-spacing: .12em;
+}
+
+.menu-page-category {
+  margin: 0 0 12px;
+}
+
+.menu-page-category h4 {
+  margin: 0 0 6px;
+  color: #604b63;
+  font-family: Arial, sans-serif;
+  font-size: .68rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.menu-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px;
+  margin: 0 0 7px;
+  color: #38283b;
+  font-size: .85rem;
+  line-height: 1.15;
+}
+
+.menu-item-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.menu-item-price {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-family: Arial, sans-serif;
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+.turn-front,
+.turn-back {
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .menu-page-content {
+    padding: 10px 7px;
+  }
+
+  .menu-page-heading {
+    margin-bottom: 8px;
+    font-size: 1rem;
+  }
+
+  .menu-page-category {
+    margin-bottom: 8px;
+  }
+
+  .menu-page-category h4 {
+    margin-bottom: 4px;
+    font-size: .55rem;
+  }
+
+  .menu-item {
+    gap: 3px;
+    margin-bottom: 5px;
+    font-size: .65rem;
+    line-height: 1.1;
+  }
+
+  .menu-item-price {
+    font-size: .57rem;
+  }
+}
