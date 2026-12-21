@@ -93,6 +93,59 @@
       Voltar ao início
     </a>
   </footer>
+  
+  
+<script>
+  const languageButton = document.querySelector(".language-toggle");
+  const languageFlag = languageButton.querySelector("span");
+  const menuButton = document.querySelector(".menu-toggle");
+  const menuPanel = document.querySelector("#site-menu");
+
+  let currentLanguage = "pt";
+
+  function setLanguage(language) {
+    currentLanguage = language;
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-pt][data-en]").forEach((element) => {
+      element.textContent = element.dataset[language];
+    });
+
+    document.querySelectorAll("[data-pt-label][data-en-label]").forEach((element) => {
+      element.setAttribute("aria-label", element.dataset[`${language}Label`]);
+    });
+
+    const switchToEnglish = language === "pt";
+
+    languageFlag.textContent = switchToEnglish ? "🇬🇧" : "🇵🇹";
+
+    const languageLabel = switchToEnglish
+      ? "Mudar para inglês"
+      : "Switch to Portuguese";
+
+    languageButton.setAttribute("aria-label", languageLabel);
+    languageButton.title = languageLabel;
+
+    menuButton.setAttribute(
+      "aria-label",
+      language === "pt" ? "Abrir menu" : "Open menu"
+    );
+  }
+
+  languageButton.addEventListener("click", () => {
+    setLanguage(currentLanguage === "pt" ? "en" : "pt");
+  });
+
+  menuButton.addEventListener("click", () => {
+    const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+
+    menuButton.setAttribute("aria-expanded", String(!isExpanded));
+    menuPanel.hidden = isExpanded;
+  });
+
+  setLanguage("pt");
+</script>
+
 
 </body>
 </html>
